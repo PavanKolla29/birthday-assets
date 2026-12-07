@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Our Two-Year Story ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Color & Font Utilities */
+        .font-sans { font-family: "Plus Jakarta Sans", sans-serif; }
+        .font-serif { font-family: "Playfair Display", serif; }
+
+        .bg-cream { background-color: #FFFDF9; }
+        .bg-blush { background-color: #FDF2F2; }
+        .bg-blush\/70 { background-color: rgba(253, 242, 242, 0.7); }
+        .bg-blush\/75 { background-color: rgba(253, 242, 242, 0.75); }
+        .bg-cream\/90 { background-color: rgba(255, 253, 249, 0.9); }
+        .bg-blushBorder { background-color: #F3D6D8; }
+        .bg-roseAccent { background-color: #D95D67; }
+        .bg-goldSoft { background-color: #F9F0DF; }
+        .bg-goldSoft\/80 { background-color: rgba(249, 240, 223, 0.8); }
+        .bg-ink { background-color: #231F20; }
+
+        .text-ink { color: #231F20; }
+        .text-ink\/80 { color: rgba(35, 31, 32, 0.8); }
+        .text-ink\/85 { color: rgba(35, 31, 32, 0.85); }
+        .text-ink\/90 { color: rgba(35, 31, 32, 0.9); }
+        .text-muted { color: #6B6264; }
+        .text-muted\/80 { color: rgba(107, 98, 100, 0.8); }
+        .text-roseAccent { color: #D95D67; }
+        .text-gold { color: #C8923E; }
+
+        .border-blushBorder { border-color: #F3D6D8; }
+        .border-roseAccent { border-color: #D95D67; }
+        .border-gold { border-color: #C8923E; }
+        .border-gold\/40 { border-color: rgba(200, 146, 62, 0.4); }
+        .border-gold\/45 { border-color: rgba(200, 146, 62, 0.45); }
+        .border-gold\/50 { border-color: rgba(200, 146, 62, 0.5); }
+        .border-gold\/60 { border-color: rgba(200, 146, 62, 0.6); }
+
+        .shadow-card { box-shadow: 0 16px 38px -12px rgba(35, 31, 32, 0.09); }
+        .shadow-polaroid { box-shadow: 0 12px 28px -6px rgba(35, 31, 32, 0.16); }
+        .shadow-key { box-shadow: 0 4px 12px -2px rgba(35, 31, 32, 0.07); }
+
+        /* Strict Mobile Viewport & Zero Horizontal Overflow */
+        html,
+        body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFDF9;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(253, 242, 242, 0.96) 0%, transparent 48%),
+                radial-gradient(circle at 88% 90%, rgba(249, 240, 223, 0.9) 0%, transparent 52%);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            min-height: 100dvh;
+            padding-top: max(0.85rem, env(safe-area-inset-top));
+            padding-bottom: max(1.15rem, env(safe-area-inset-bottom));
+            padding-left: max(0.95rem, env(safe-area-inset-left));
+            padding-right: max(0.95rem, env(safe-area-inset-right));
+        }
+
+        .fluid-h1 {
+            font-size: clamp(1.48rem, 6vw, 1.92rem);
+            line-height: 1.22;
+        }
+
+        .fluid-h2 {
+            font-size: clamp(1.3rem, 5.2vw, 1.65rem);
+            line-height: 1.25;
+        }
+
+        /* Animations */
+        @keyframes stageFadeUp {
+            0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        @keyframes polaroidFloat {
+            0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+            50% { transform: translateY(-3px) rotate(0.8deg); }
+        }
+
+        @keyframes flameDance {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            50% { transform: scale(1.09, 0.93) rotate(2deg); opacity: 1; }
+        }
+
+        @keyframes wishSmoke {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.85); }
+            100% { opacity: 0; transform: translateY(-24px) scale(1.45); }
+        }
+
+        .animate-stage { animation: stageFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-shake { animation: shakeError 0.42s ease-in-out; }
+        .polaroid-float { animation: polaroidFloat 5.5s ease-in-out infinite; }
+        .candle-flame { animation: flameDance 0.85s infinite alternate ease-in-out; transform-origin: bottom center; }
+        .wish-smoke { animation: wishSmoke 1.3s ease-out forwards; }
+
+        /* Thumb-Friendly Touch Targets */
+        .tap-option {
+            min-height: 54px;
+            touch-action: manipulation;
+            transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .tap-option:active { transform: scale(0.98); }
+
+        .tap-cta {
+            min-height: 54px;
+            touch-action: manipulation;
+            transition: transform 0.16s ease, opacity 0.2s ease;
+        }
+        .tap-cta:active { transform: scale(0.98); }
+
+        .keypad-btn {
+            min-height: 58px;
+            touch-action: manipulation;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+        .keypad-btn:active { transform: scale(0.93); background-color: #FDF2F2; }
+    </style>
+</head>
+
+<body class="text-ink font-sans selection:bg-goldSoft selection:text-ink">
+    <div class="app-shell w-full max-w-md mx-auto flex flex-col justify-between">
+        <!-- TOP HEADER -->
+        <header class="w-full py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-roseAccent shrink-0"></span>
+                <span id="step-label" class="text-[11px] font-bold tracking-widest uppercase text-muted truncate">
+                    Passcode Lock
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="w-20 sm:w-24 h-1.5 rounded-full bg-blushBorder overflow-hidden">
+                    <div id="progress-fill" class="h-full bg-roseAccent rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+                <button id="map-btn" onclick="toggleChapterMap()" class="hidden px-2.5 py-1 rounded-full bg-white/90 border border-blushBorder text-[11px] font-bold text-ink shadow-xs cursor-pointer">
+                    Chapters ▾
+                </button>
+            </div>
+        </header>
+
+        <!-- INTERACTIVE CHAPTER JUMP DRAWER -->
+        <div id="chapter-map-drawer" class="hidden my-2 rounded-2xl bg-white border border-blushBorder p-3.5 shadow-card text-xs">
+            <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-ink">Jump to Any Unlocked Memory</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetAllProgress()" class="text-[10px] text-roseAccent underline">Lock / Reset</button>
+                    <button onclick="toggleChapterMap()" class="text-muted font-bold px-1.5">✕</button>
+                </div>
+            </div>
+            <div id="chapter-map-grid" class="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- MAIN STAGE AREA -->
+        <main class="w-full flex-1 flex flex-col justify-center py-2.5">
+            <div id="stage-container" class="w-full"></div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="w-full pt-2 text-center">
+            <p class="text-[11px] text-muted/80 font-medium">
+                11 • 29 — Crafted for <span class="text-ink font-semibold">Vasavi (Ammulu)</span> • Dec 11, 2026
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * OPTIONAL SILENT LIVE PING (TELEGRAM BOT)
+         * =========================================================================
+         */
+        const LIVE_NOTIFY = {
+            enabled: false,
+            botToken: "",
+            chatId: ""
+        };
+
+        function sendLivePing(message) {
+            if (!LIVE_NOTIFY.enabled || !LIVE_NOTIFY.botToken || !LIVE_NOTIFY.chatId) return;
+            fetch(`https://api.telegram.org/bot${LIVE_NOTIFY.botToken}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: LIVE_NOTIFY.chatId,
+                    text: `💌 Vasavi Birthday Site:\n${message}`
+                })
+            }).catch(() => {});
+        }
+
+        /**
+         * =========================================================================
+         * MEDIA_CONFIG — GITHUB CDN IMAGE URLS & v1.0 RELEASE VIDEO
+         * =========================================================================
+         */
+        const MEDIA_CONFIG = {
+            ch1_berth: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/0a5672f5-15cb-4f42-a1e8-cd488f4fde30",
+                dateBadge: "Nov 14, 2024",
+                caption: "Sleeper coach floor duty — zero regrets 🚆"
+            },
+            ch2_waterfall: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/17f98aa3-8259-4f14-be5a-f13917ade132",
+                dateBadge: "Nov 16, 2024",
+                caption: "Our very first frame together at Tirumala 💦"
+            },
+            ch3_thunder: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/1e733fb2-c2b4-45e3-bf1b-ee4921d3dbf2",
+                dateBadge: "Nov 16, 2024",
+                caption: "Thunder Buddies with Wonder Woman ⚡"
+            },
+            ch4_hilltop_dec6: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/e1c90073-c2cc-41ee-a33f-b0094fe68be5",
+                dateBadge: "Dec 06, 2024",
+                caption: "Windblown & happiest on the rocks 🌬️"
+            },
+            ch5_lakeside_dec8: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/d207b63d-84ea-4fcb-bc82-39409f22080f",
+                dateBadge: "Dec 08, 2024",
+                caption: "One day before leaving campus • Three days before your birthday 💙"
+            },
+            ch6_first_date: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/7516f5e9-1a93-4d7f-ab1a-6e9752967f3e",
+                dateBadge: "Apr 13, 2025",
+                caption: "Official First Date — that candid smile ✨"
+            },
+            ch7_convocation: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/5f4b0bb8-cb8c-4866-a1b9-5a4cedd1d8ac",
+                dateBadge: "NIT Warangal Convocation",
+                caption: "Watching you hold that degree with so much pride 🎓"
+            },
+            ch8_only_us_hill: {
+                type: "image",
+                file: "image_932c79.png",
+                dateBadge: "Golden Hour",
+                caption: "Only us on the hill — zero distractions ☀️"
+            },
+            ch9_camera_lesson: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/2427b410-673b-406d-a358-354c4f5af7f6",
+                dateBadge: "Dec 11, 2025",
+                caption: "Your 25th birthday smile — and a lesson I carry with respect 🤍"
+            },
+            ch10_first_polaroid: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/5d73889f-c52e-4d32-959c-595ccd29ade5",
+                dateBadge: "Dec 11, 2025",
+                caption: "Our very first Polaroid developing in the park 📸"
+            },
+            ch11_scuba: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/a5da6801-1087-49c5-aae0-8fc57bc5836c",
+                dateBadge: "First Scuba Dive",
+                caption: "Arm-in-arm beneath the waves 🤿✌️"
+            },
+            ch12_cctv: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/3ca9901f-86e3-46ca-a0d6-d07302805299",
+                dateBadge: "Dec 14, 2025",
+                caption: "Camera 01 caught you posing while I handled the bags 😂"
+            },
+            ch13_charminar: {
+                type: "image",
+                file: "https://github.com/user-attachments/assets/755102ee-8729-497b-879d-4b0f25295ae8",
+                dateBadge: "Feb 27, 2026",
+                caption: "Same blue plaid shirt, Charminar morning, arm-in-arm 🕌"
+            },
+            ch14_my_devil: {
+                type: "video",
+                file: "https://github.com/PavanKolla29/birthday-assets/releases/download/v1.0/PXL_20260824_070201971.mp4",
+                dateBadge: "Aug 24, 2026",
+                caption: "My Devil — even the haunted mirror couldn't out-scare you 😈"
+            }
+        };
+
+        /**
+         * =========================================================================
+         * COMPLETE 18-STEP INTERACTIVE STORY FLOW
+         * =========================================================================
+         */
+        const SCREENS = [
+            {
+                type: "passcode",
+                shortName: "Vault",
+                eyebrow: "Private Birthday Vault",
+                title: "Our Two-Year Story",
+                subtitle: "Enter our 4-digit secret passcode to unlock your 26th birthday journey."
+            },
+            {
+                type: "teaser",
+                shortName: "Start",
+                eyebrow: "Unlocked • Chapter Zero",
+                title: "Oyy Mudhu Gumma, ready to feel something special?",
+                subtitle: "Mana precious last two years—the laughs, the adventures, and the lessons—just for your 26th birthday. Get Readyy!!"
+            },
+            {
+                type: "chapter",
+                shortName: "01 • Train Berth",
+                chapterNum: "Chapter 01 of 14",
+                title: "The Train Berth",
+                story: "Anaganaga CCPD, anukokunda spontaneous November trip to Tirumala, thamariki emo ticket ledhu, Giving up my berth and sleeping down on the floor edge felt like the simplest thing I can do at that point in time—little did I know that was the night you fell for me.",
+                mediaKey: "ch1_berth",
+                prompt: "Be honest—what were you thinking when I took the floor?",
+                choices: [
+                    {
+                        emoji: "🥹",
+                        label: "“Okay… this guy actually cares without showing off”",
+                        reactionTitle: "And look at my smile in that photo!",
+                        reactionText: "I didn't lose a single minute of sleep—honestly, that train ride turned out to be the luckiest night of my life."
+                    },
+                    {
+                        emoji: "😂",
+                        label: "“How is he even fitting on that tiny edge?”",
+                        reactionTitle: "Pure engineering balance!",
+                        reactionText: "Worth every bit of cramped legroom—because it started everything we have today."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "02 • Waterfall",
+                chapterNum: "Chapter 02 of 14",
+                title: "Our Very First Photo Together",
+                story: "Right after the Tirumala darshan trek, standing by the waterfall in that blue plaid shirt—our very first frame together, still figuring out how natural it felt standing side by side.",
+                mediaKey: "ch2_waterfall",
+                prompt: "Look at those two smiles—what stands out most to you?",
+                choices: [
+                    {
+                        emoji: "✨",
+                        label: "How effortless and happy we already looked",
+                        reactionTitle: "Zero awkwardness from day one.",
+                        reactionText: "Two years later, I still love looking back at where frame #1 started."
+                    },
+                    {
+                        emoji: "👕",
+                        label: "That blue plaid shirt making a comeback later!",
+                        reactionTitle: "Good eye, detective!",
+                        reactionText: "Spoiler alert: that shirt makes a very special reappearance in 2026."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "03 • Wonder Woman",
+                chapterNum: "Chapter 03 of 14",
+                title: "Thunder Buddies with Wonder Woman",
+                story: "Standing in front of the Tirumala temple with the entire crew—our Thunder Buddies squad right beside our Wonder Woman.",
+                mediaKey: "ch3_thunder",
+                prompt: "What was the best part of that Tirumala trip?",
+                choices: [
+                    {
+                        emoji: "⚡",
+                        label: "Walking the hills together with zero rush",
+                        reactionTitle: "Core memory unlocked.",
+                        reactionText: "Every step of that trip felt like the start of a whole new chapter."
+                    },
+                    {
+                        emoji: "🙏",
+                        label: "Starting our story with Tirumala blessings",
+                        reactionTitle: "The best beginning we could ask for.",
+                        reactionText: "Through every high and low over the past two years, I'm grateful our story started right there."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "04 • Hilltop",
+                chapterNum: "Chapter 04 of 14",
+                title: "Carefree on the Rocks",
+                story: "December 6, 2024—wind in your hair, giant laughs, and one of our all-time favorite photos together before college days began winding down.",
+                mediaKey: "ch4_hilltop_dec6",
+                prompt: "Pick the vibe of this photo:",
+                choices: [
+                    {
+                        emoji: "😄",
+                        label: "Unfiltered, zero-worry happiness",
+                        reactionTitle: "One of my favorite laughs of yours.",
+                        reactionText: "Whenever life feels noisy, this photo reminds me how light we feel when we're just enjoying the moment."
+                    },
+                    {
+                        emoji: "🌬️",
+                        label: "Chaotic hilltop wind + peak smiles",
+                        reactionTitle: "10/10 candid perfection.",
+                        reactionText: "No poses needed—just pure joy."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "05 • Lakeside",
+                chapterNum: "Chapter 05 of 14",
+                title: "The Lakeside Moment Before Real Life Started",
+                story: "December 8, 2024—our all-time favorite photo. The very next day, December 9, I left campus, and on December 11—your birthday—I joined my job. Everything changed overnight, yet this frame stayed my anchor.",
+                mediaKey: "ch5_lakeside_dec8",
+                prompt: "Looking at us by the water here, what does this frame mean to you?",
+                choices: [
+                    {
+                        emoji: "💙",
+                        label: "A quiet promise before distance began",
+                        reactionTitle: "Even my chat wallpaper agrees!",
+                        reactionText: "Leaving campus on Dec 9 and starting work on your birthday (Dec 11) was bittersweet, because it meant stepping into the real world to build a future for us."
+                    },
+                    {
+                        emoji: "🌅",
+                        label: "Calmness—no matter how busy life gets",
+                        reactionTitle: "My favorite safe place.",
+                        reactionText: "No matter which city we're in, sitting next to you still feels just like this afternoon."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "06 • First Date",
+                chapterNum: "Chapter 06 of 14",
+                title: "April 13, 2025: Our First Official Date",
+                story: "No college crowd, no group itinerary—just the two of us sitting across the table on our very first official date, and that look right across from me.",
+                mediaKey: "ch6_first_date",
+                prompt: "Rate our first official date:",
+                choices: [
+                    {
+                        emoji: "🥰",
+                        label: "Worth the wait—10/10 would repeat",
+                        reactionTitle: "Best date decision ever.",
+                        reactionText: "Seeing you smile like that across the table made every kilometer worth it."
+                    },
+                    {
+                        emoji: "🍽️",
+                        label: "Great company + good food = unbeatable",
+                        reactionTitle: "And we’re never skipping good meals!",
+                        reactionText: "Consider that an official rule for Chapter 26 too."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "07 • Convocation",
+                chapterNum: "Chapter 07 of 14",
+                title: "Proud of You: NIT Warangal Convocation",
+                story: "Watching you wear that NIT Warangal stole and open your degree folder—seeing all your hard work pay off in person was one of my proudest days.",
+                mediaKey: "ch7_convocation",
+                prompt: "How did that convocation moment feel?",
+                choices: [
+                    {
+                        emoji: "🎓",
+                        label: "Surreal—all the late nights finally paid off",
+                        reactionTitle: "You earned every bit of it.",
+                        reactionText: "I’m endlessly proud of the engineer and person you are, Ammulu."
+                    },
+                    {
+                        emoji: "🤝",
+                        label: "Even better getting to celebrate it together",
+                        reactionTitle: "Always in your corner.",
+                        reactionText: "Through every degree, job switch, and milestone ahead—I'll always be cheering the loudest for you."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "08 • Only Us",
+                chapterNum: "Chapter 08 of 14",
+                title: "Only Us on the Hill",
+                story: "Golden-hour sunlight, clear skies, and just the two of us—no schedules, no notifications, just genuine smiles.",
+                mediaKey: "ch8_only_us_hill",
+                prompt: "What’s our superpower when it’s just the two of us?",
+                choices: [
+                    {
+                        emoji: "☀️",
+                        label: "Turning any ordinary afternoon into a memory",
+                        reactionTitle: "Every single time.",
+                        reactionText: "You bring warmth wherever we go."
+                    },
+                    {
+                        emoji: "💬",
+                        label: "Talking for hours without ever running out of things to say",
+                        reactionTitle: "My favorite conversation partner.",
+                        reactionText: "Five minutes with you always turns into an hour."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "09 • Hard Lesson",
+                chapterNum: "Chapter 09 of 14",
+                isLesson: true,
+                title: "Dec 11, 2025: Your Smile — And A Lesson I Own",
+                story: "Seeing your face light up when you opened that Instax camera on your birthday last year is a memory I treasure. Later, during a heated argument, I behaved wildly and asked you to send the money for it—and you stood your ground, sent it, and refused to take it back even after I apologized. The wound healed, though I know a scar remained.",
+                mediaKey: "ch9_camera_lesson",
+                prompt: "Here is my honest promise to you going forward:",
+                choices: [
+                    {
+                        emoji: "🤍",
+                        label: "“Anger will never again touch my words or gifts”",
+                        reactionTitle: "I respect your dignity and self-respect deeply.",
+                        reactionText: "You didn't deserve that moment, and I never want you to carry that hurt again. Whatever I give you—my time, my support, or a gift—comes purely from love, never conditions."
+                    },
+                    {
+                        emoji: "🌱",
+                        label: "“When things get heated, we pause and talk calmly”",
+                        reactionTitle: "We grow better together—not apart.",
+                        reactionText: "Every rough patch over the last two years taught me how precious your heart is. I'm committed to handling tough moments with patience and maturity."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "10 • 1st Polaroid",
+                chapterNum: "Chapter 10 of 14",
+                title: "Our Very First Polaroid",
+                story: "Out in the park watching our very first instant frame develop right in our hands—tiny, tangible proof of how happy we are together.",
+                mediaKey: "ch10_first_polaroid",
+                prompt: "What should we fill our next Polaroid roll with?",
+                choices: [
+                    {
+                        emoji: "🏛️",
+                        label: "Golden sunsets, ancient ruins & weekend trips",
+                        reactionTitle: "Pack your bags—Hampi is calling!",
+                        reactionText: "Plenty of fresh instant frames waiting for this weekend."
+                    },
+                    {
+                        emoji: "🍰",
+                        label: "Everyday coffee dates & silly candid faces",
+                        reactionTitle: "The little everyday moments are the best ones.",
+                        reactionText: "Here’s to filling an entire album together."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "11 • Scuba Dive",
+                chapterNum: "Chapter 11 of 14",
+                title: "Beneath the Waves: Our First Scuba Dive",
+                story: "Breathing underwater for the first time, holding onto each other's arms, and still managing to throw peace signs surrounded by ocean bubbles.",
+                mediaKey: "ch11_scuba",
+                prompt: "What did our first scuba dive prove about us?",
+                choices: [
+                    {
+                        emoji: "🤿",
+                        label: "Even underwater, we’ve always got each other’s back",
+                        reactionTitle: "Best dive buddy for life.",
+                        reactionText: "No matter how deep or unfamiliar the waters get, I'm holding right onto your arm."
+                    },
+                    {
+                        emoji: "✌️",
+                        label: "We will always find a way to pose for the camera!",
+                        reactionTitle: "Priority #1: peace sign underwater.",
+                        reactionText: "Iconic frame, 10/10 execution."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "12 • CCTV Pose",
+                chapterNum: "Chapter 12 of 14",
+                title: "Caught Red-Handed on Camera 01",
+                story: "December 14, 2025—while I was busy sorting things out at the counter with all our bags, you spotted the CCTV monitor and casually posed like a celebrity.",
+                mediaKey: "ch12_cctv",
+                prompt: "Explain yourself, Camera 01 superstar:",
+                choices: [
+                    {
+                        emoji: "😂",
+                        label: "“Never miss a good camera angle, even on CCTV!”",
+                        reactionTitle: "Only you could turn security footage into a cute photo!",
+                        reactionText: "This still makes me burst out laughing every single time I see it."
+                    },
+                    {
+                        emoji: "🎒",
+                        label: "“Supervising while you handled the luggage”",
+                        reactionTitle: "Best supervisor on the trip.",
+                        reactionText: "Always happy to carry the bags while you bring the smiles."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "13 • Charminar",
+                chapterNum: "Chapter 13 of 14",
+                title: "Full Circle at Charminar",
+                story: "February 27, 2026—arm-in-arm in front of Charminar, wearing the very same blue plaid shirt from our first Tirumala waterfall photo back in 2024. Different year, stronger bond.",
+                mediaKey: "ch13_charminar",
+                prompt: "What do you love most about how far we’ve come since 2024?",
+                choices: [
+                    {
+                        emoji: "🕌",
+                        label: "Same warmth, deeper understanding",
+                        reactionTitle: "From college classmates to real partners.",
+                        reactionText: "Every trip, every call, and every hurdle only made what we have more real."
+                    },
+                    {
+                        emoji: "💪",
+                        label: "Standing side-by-side through every phase",
+                        reactionTitle: "Always arm-in-arm.",
+                        reactionText: "That’s exactly how I want us walking into everything ahead."
+                    }
+                ]
+            },
+            {
+                type: "chapter",
+                shortName: "14 • My Devil",
+                chapterNum: "Chapter 14 of 14",
+                title: "My Devil 😈",
+                story: "August 24, 2026—even when a haunted mirror ghost popped up right behind your shoulder, you didn't flinch—you threw up claws and out-smiled the ghost.",
+                mediaKey: "ch14_my_devil",
+                prompt: "Final verdict on this clip:",
+                choices: [
+                    {
+                        emoji: "😈",
+                        label: "“The ghost never stood a chance against me”",
+                        reactionTitle: "Certified fearless—and endlessly adorable.",
+                        reactionText: "That grin right after the jump-scare is pure magic."
+                    },
+                    {
+                        emoji: "🤣",
+                        label: "“Look at you laughing harder than me!”",
+                        reactionTitle: "Caught on video!",
+                        reactionText: "Making you laugh like that is still my favorite thing in the world."
+                    }
+                ]
+            },
+            {
+                type: "promise",
+                shortName: "Our Promise",
+                eyebrow: "Before Your Birthday Wish",
+                title: "Two Years of Us: The Good & The Growth",
+                subtitle: "These last two years weren't just highlight reels—we had distance, career stress, misunderstandings, and moments we had to learn from. Before you blow out your 26th candle, lock in our promise for the year ahead:",
+                choices: [
+                    {
+                        emoji: "🤝",
+                        label: "Whenever stress or distance hits, we talk calmly instead of pulling away",
+                        reactionTitle: "Locked in—always on the same team.",
+                        reactionText: "No matter how busy work, exams, or family conversations get, we face everything together—never against each other."
+                    },
+                    {
+                        emoji: "💛",
+                        label: "We protect each other’s peace, health, and happiness first",
+                        reactionTitle: "My #1 priority for your 26th year.",
+                        reactionText: "Proper meals, less stress, more laughter, and building a steady, happy life side by side."
+                    }
+                ]
+            },
+            {
+                type: "finale",
+                shortName: "26th Finale 🎂",
+                eyebrow: "December 11, 2026 • Chapter 26",
+                title: "Happy 26th Birthday, Ammulu ✨",
+                subtitle: "Close your eyes for three seconds, make your biggest wish for 26, and tap the candle to blow it out!"
+            }
+        ];
+
+        /**
+         * =========================================================================
+         * PERSISTENT STORAGE & STATE ENGINE
+         * =========================================================================
+         */
+        const STORAGE_KEY = "vasavi_26_story_v1";
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        const saved = loadSavedState();
+
+        const state = {
+            unlocked: saved?.unlocked || false,
+            screenIndex: saved?.unlocked ? (saved.screenIndex || 1) : 0,
+            maxReachedIndex: saved?.maxReachedIndex || 0,
+            choicesByScreen: saved?.choicesByScreen || {},
+            passcodeInput: "",
+            passcodeError: false,
+            teaserRejected: false,
+            candleBlown: saved?.candleBlown || false,
+            personalWish: saved?.personalWish || ""
+        };
+
+        function persistState() {
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({
+                        unlocked: state.unlocked,
+                        screenIndex: state.screenIndex,
+                        maxReachedIndex: state.maxReachedIndex,
+                        choicesByScreen: state.choicesByScreen,
+                        candleBlown: state.candleBlown,
+                        personalWish: state.personalWish
+                    })
+                );
+            } catch (e) {}
+        }
+
+        function resetAllProgress() {
+            localStorage.removeItem(STORAGE_KEY);
+            state.unlocked = false;
+            state.screenIndex = 0;
+            state.maxReachedIndex = 0;
+            state.choicesByScreen = {};
+            state.passcodeInput = "";
+            state.candleBlown = false;
+            state.personalWish = "";
+            document.getElementById("chapter-map-drawer").classList.add("hidden");
+            render();
+        }
+
+        function fireConfetti(mode = "burst") {
+            if (typeof confetti !== "function") return;
+            const palette = ["#D95D67", "#C8923E", "#F9F0DF", "#231F20"];
+            if (mode === "finale") {
+                confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 }, colors: palette });
+                setTimeout(() => {
+                    confetti({ particleCount: 60, angle: 60, spread: 58, origin: { x: 0 }, colors: palette });
+                    confetti({ particleCount: 60, angle: 120, spread: 58, origin: { x: 1 }, colors: palette });
+                }, 260);
+            } else {
+                confetti({ particleCount: 34, spread: 58, origin: { y: 0.72 }, colors: palette });
+            }
+        }
+
+        function updateHeaderUI() {
+            const progressFill = document.getElementById("progress-fill");
+            const stepLabel = document.getElementById("step-label");
+            const mapBtn = document.getElementById("map-btn");
+
+            const pct = Math.max(5, Math.round(((state.screenIndex + 1) / SCREENS.length) * 100));
+            progressFill.style.width = `${pct}%`;
+
+            if (state.unlocked) {
+                mapBtn.classList.remove("hidden");
+            } else {
+                mapBtn.classList.add("hidden");
+            }
+
+            const current = SCREENS[state.screenIndex];
+            if (current.type === "passcode") {
+                stepLabel.textContent = "Passcode Lock";
+            } else if (current.type === "teaser") {
+                stepLabel.textContent = "Unlocked • Ready?";
+            } else if (current.type === "chapter") {
+                stepLabel.textContent = current.chapterNum;
+            } else if (current.type === "promise") {
+                stepLabel.textContent = "Our Promise";
+            } else {
+                stepLabel.textContent = "Happy 26th Birthday 🎂";
+            }
+        }
+
+        function toggleChapterMap() {
+            const drawer = document.getElementById("chapter-map-drawer");
+            drawer.classList.toggle("hidden");
+            if (!drawer.classList.contains("hidden")) {
+                renderChapterMap();
+            }
+        }
+
+        function renderChapterMap() {
+            const grid = document.getElementById("chapter-map-grid");
+            grid.innerHTML = SCREENS.slice(1)
+                .map((s, idx) => {
+                    const realIdx = idx + 1;
+                    const isUnlocked = realIdx <= state.maxReachedIndex;
+                    const isCurrent = realIdx === state.screenIndex;
+                    return `
+                        <button
+                            ${isUnlocked ? `onclick="jumpToScreen(${realIdx})"` : "disabled"}
+                            class="text-left px-2.5 py-2 rounded-xl border text-[11px] font-semibold truncate ${
+                                isCurrent
+                                    ? "bg-roseAccent text-white border-roseAccent"
+                                    : isUnlocked
+                                    ? "bg-cream text-ink border-blushBorder hover:border-gold cursor-pointer"
+                                    : "bg-gray-50 text-muted/45 border-gray-200 cursor-not-allowed"
+                            }"
+                        >
+                            ${isUnlocked ? s.shortName : "🔒 Locked"}
+                        </button>
+                    `;
+                })
+                .join("");
+        }
+
+        function jumpToScreen(idx) {
+            state.screenIndex = idx;
+            persistState();
+            document.getElementById("chapter-map-drawer").classList.add("hidden");
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function pressDigit(digit) {
+            if (state.passcodeInput.length >= 4) return;
+            state.passcodeError = false;
+            state.passcodeInput += String(digit);
+            render();
+
+            if (state.passcodeInput.length === 4) {
+                if (state.passcodeInput === "1129") {
+                    fireConfetti("burst");
+                    sendLivePing("🔐 Vasavi just unlocked the 1129 birthday vault!");
+                    setTimeout(() => {
+                        state.unlocked = true;
+                        state.screenIndex = 1;
+                        state.maxReachedIndex = Math.max(state.maxReachedIndex, 1);
+                        persistState();
+                        render();
+                    }, 320);
+                } else {
+                    state.passcodeError = true;
+                    render();
+                    setTimeout(() => {
+                        state.passcodeInput = "";
+                        render();
+                    }, 700);
+                }
+            }
+        }
+
+        function deleteDigit() {
+            state.passcodeError = false;
+            state.passcodeInput = state.passcodeInput.slice(0, -1);
+            render();
+        }
+
+        function handleTeaserNo() {
+            state.teaserRejected = true;
+            render();
+        }
+
+        function handleTeaserReset() {
+            state.teaserRejected = false;
+            render();
+        }
+
+        function selectChoice(idx) {
+            const screen = SCREENS[state.screenIndex];
+            state.choicesByScreen[state.screenIndex] = idx;
+            persistState();
+            fireConfetti("burst");
+            sendLivePing(`${screen.shortName}: Vasavi picked "${screen.choices[idx].label}"`);
+            render();
+
+            setTimeout(() => {
+                const box = document.getElementById("unlocked-reflection");
+                if (box) {
+                    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+            }, 65);
+        }
+
+        function goNext() {
+            state.screenIndex += 1;
+            state.maxReachedIndex = Math.max(state.maxReachedIndex, state.screenIndex);
+            persistState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goBack() {
+            if (state.screenIndex <= 1) return;
+            state.screenIndex -= 1;
+            persistState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function blowCandle() {
+            if (state.candleBlown) return;
+            state.candleBlown = true;
+            persistState();
+            fireConfetti("finale");
+            sendLivePing("🎂 Vasavi just blew out her 26th birthday candle!");
+            render();
+        }
+
+        function savePersonalWish(val) {
+            state.personalWish = val;
+            persistState();
+        }
+
+        function shareWishOnWhatsApp() {
+            const wishText = state.personalWish.trim();
+            const promiseIdx = state.choicesByScreen[16];
+            const lines = [
+                "Happy 26th Birthday unlocked! ✨🎂",
+                wishText ? `\nMy 26th Birthday Wish:\n"${wishText}"` : "",
+                promiseIdx !== undefined ? `\nOur Promise:\n${SCREENS[16].choices[promiseIdx].label}` : "",
+                "\nSee you in Hampi! 💛"
+            ].filter(Boolean).join("\n");
+
+            sendLivePing(`💌 Vasavi sealed her 26th wish: "${wishText || "(No text)"}"`);
+            window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, "_blank");
+        }
+
+        function restartStory() {
+            state.screenIndex = 1;
+            state.teaserRejected = false;
+            persistState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function buildMediaFrame(mediaKey) {
+            const item = MEDIA_CONFIG[mediaKey];
+            if (!item) return "";
+            const src = item.file;
+            const fallbackUrl = `https://placehold.co/700x760/FDF2F2/6B6264?text=${encodeURIComponent(item.file)}`;
+
+            if (item.type === "video") {
+                return `
+          <div class="my-4 flex justify-center">
+            <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[290px]">
+              <div class="relative overflow-hidden rounded-xl aspect-[3/4] bg-ink">
+                <video
+                  src="${src}"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  controls
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  class="w-full h-full object-cover"
+                ></video>
+                <div style="display:none" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-blush text-muted text-xs">
+                  <span class="text-2xl mb-1.5">🎬</span>
+                  <span class="font-semibold text-ink break-all">${item.file}</span>
+                </div>
+                <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-ink shadow-xs">
+                  ${item.dateBadge}
+                </span>
+              </div>
+              <p class="mt-2.5 text-center font-serif italic text-[13px] text-ink/90 leading-snug px-1">
+                ${item.caption}
+              </p>
+            </div>
+          </div>
+        `;
+            }
+
+            return `
+        <div class="my-4 flex justify-center">
+          <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[290px]">
+            <div class="relative overflow-hidden rounded-xl aspect-[4/4.35] bg-blush">
+              <img
+                src="${src}"
+                alt="${item.caption}"
+                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-ink shadow-xs">
+                ${item.dateBadge}
+              </span>
+            </div>
+            <p class="mt-2.5 text-center font-serif italic text-[13px] text-ink/90 leading-snug px-1">
+              ${item.caption}
+            </p>
+          </div>
+        </div>
+      `;
+        }
+
+        function render() {
+            updateHeaderUI();
+            const stageContainer = document.getElementById("stage-container");
+            const screen = SCREENS[state.screenIndex];
+
+            if (screen.type === "passcode") {
+                const dotsHtml = [0, 1, 2, 3]
+                    .map((i) => {
+                        const filled = i < state.passcodeInput.length;
+                        return `
+              <div class="w-4 h-4 rounded-full transition-all duration-150 ${
+                state.passcodeError ? "bg-roseAccent scale-110" : filled ? "bg-ink scale-110" : "bg-blushBorder"
+              }"></div>
+            `;
+                    })
+                    .join("");
+
+                const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"];
+                const keypadHtml = keys
+                    .map((k) => {
+                        if (k === "") return `<div class="h-14"></div>`;
+                        if (k === "⌫") {
+                            return `<button onclick="deleteDigit()" aria-label="Delete digit" class="keypad-btn rounded-2xl bg-cream border border-blushBorder text-base font-bold text-muted flex items-center justify-center shadow-key cursor-pointer">⌫</button>`;
+                        }
+                        return `<button onclick="pressDigit(${k})" class="keypad-btn rounded-2xl bg-white border border-blushBorder text-xl font-bold text-ink flex items-center justify-center shadow-key cursor-pointer">${k}</button>`;
+                    })
+                    .join("");
+
+                stageContainer.innerHTML = `
+          <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border border-blushBorder text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush border border-blushBorder text-xl mb-3">🔐</div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1">${screen.eyebrow}</p>
+            <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
+            <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">${screen.subtitle}</p>
+            <div class="mt-5 mb-2 flex items-center justify-center gap-4 ${state.passcodeError ? "animate-shake" : ""}">${dotsHtml}</div>
+            <p class="min-h-[20px] text-xs font-semibold ${state.passcodeError ? "text-roseAccent" : "text-muted"}">
+              ${state.passcodeError ? "Oops! Wrong code — Hint: Your birthday date + My birthday date 😉" : ""}
+            </p>
+            <div class="mt-4 grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto">${keypadHtml}</div>
+          </section>
+        `;
+                return;
+            }
+
+            if (screen.type === "teaser") {
+                if (state.teaserRejected) {
+                    stageContainer.innerHTML = `
+            <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-card border border-blushBorder text-center">
+              <div class="text-4xl mb-3">🤨</div>
+              <h2 class="font-serif fluid-h2 font-bold text-ink">Dippa Pagulthadhi.. Open Cheyy</h2>
+              <button onclick="handleTeaserReset()" class="tap-cta mt-6 w-full py-4 px-6 rounded-2xl bg-roseAccent text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer">
+                Sarle voyy Chiraku padamaka, Open Chestha Le →
+              </button>
+            </section>
+          `;
+                    return;
+                }
+
+                stageContainer.innerHTML = `
+          <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-card border border-blushBorder text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-goldSoft border border-gold/40 text-2xl mb-4">💌</div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1.5">${screen.eyebrow}</p>
+            <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
+            <p class="mt-3 text-sm text-muted leading-relaxed">${screen.subtitle}</p>
+            <div class="mt-6 space-y-2.5">
+              <button onclick="goNext()" class="tap-cta w-full py-4 px-6 rounded-2xl bg-ink text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer">Ready beyy</button>
+              <button onclick="handleTeaserNo()" class="tap-option w-full py-3.5 px-6 rounded-2xl bg-cream border border-blushBorder text-muted font-semibold text-xs sm:text-sm cursor-pointer">Egashtraala</button>
+            </div>
+          </section>
+        `;
+                return;
+            }
+
+            if (screen.type === "finale") {
+                stageContainer.innerHTML = `
+          <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border border-blushBorder">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1.5">${screen.eyebrow}</p>
+            <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
+            <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">${screen.subtitle}</p>
+
+            <div class="mt-4 flex flex-col items-center justify-center bg-blush/70 rounded-2xl p-5 border border-blushBorder">
+              <div onclick="blowCandle()" role="button" tabindex="0" aria-label="Tap to blow out the 26th birthday candle" class="cursor-pointer flex flex-col items-center select-none py-1.5 px-6">
+                <div class="h-11 flex items-end justify-center mb-1">
+                  ${
+                    !state.candleBlown
+                      ? `<div class="candle-flame w-5 h-8 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_20px_rgba(251,191,36,0.9)]"></div>`
+                      : `<div class="wish-smoke text-muted text-sm font-serif italic">~ wish sent ✨ ~</div>`
+                  }
+                </div>
+                <div class="w-0.5 h-2.5 bg-ink/70"></div>
+                <div class="w-12 h-20 rounded-xl bg-gradient-to-b from-white to-goldSoft border border-gold/50 shadow-xs flex items-center justify-center">
+                  <span class="font-serif font-bold text-lg text-gold">26</span>
+                </div>
+              </div>
+
+              ${
+                !state.candleBlown
+                  ? `<button onclick="blowCandle()" class="tap-cta mt-3 w-full py-3.5 px-5 rounded-2xl bg-roseAccent text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm cursor-pointer">✨ Tap Here to Blow Out Your 26th Candle</button>`
+                  : `<p class="mt-2 text-center text-xs font-semibold text-roseAccent">🎉 Wish locked in! Happy 26th Birthday, Vasavi!</p>`
+              }
+            </div>
+
+            ${
+              state.candleBlown
+                ? `
+                  <div class="mt-5 animate-stage space-y-4">
+                    <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blushBorder space-y-3">
+                      <p class="text-[11px] font-bold uppercase tracking-widest text-gold">A Birthday Note For You</p>
+                      <p class="text-[14px] text-ink/90 leading-relaxed">
+                        Happy 26th Birthday, Ammulu. From giving up a train berth on a November night in 2024 to every trip, laugh, and honest lesson since—loving you has taught me what patience, respect, and showing up truly mean.
+                      </p>
+                      <p class="text-[14px] text-ink/90 leading-relaxed">
+                        For your 26th year, my wish is simple: good meals on time, peaceful mornings, zero unnecessary stress, and walking arm-in-arm through everything ahead—just like we always have.
+                      </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-blushBorder space-y-2.5">
+                      <label for="personal-wish-box" class="block text-[11px] font-bold uppercase tracking-widest text-roseAccent">
+                        Write Your 26th Birthday Wish (Saved Here) ✍️
+                      </label>
+                      <textarea
+                        id="personal-wish-box"
+                        rows="3"
+                        oninput="savePersonalWish(this.value)"
+                        placeholder="Type a wish, a trip idea, or a note back to me..."
+                        class="w-full rounded-xl bg-cream border border-blushBorder p-3 text-[13.5px] text-ink focus:outline-none focus:border-roseAccent"
+                      >${state.personalWish}</textarea>
+                      <button
+                        onclick="shareWishOnWhatsApp()"
+                        class="tap-cta w-full py-3.5 px-5 rounded-2xl bg-roseAccent text-white font-semibold text-xs sm:text-sm tracking-wide shadow-sm cursor-pointer"
+                      >
+                        💌 Send My Birthday Wish to Manu
+                      </button>
+                    </div>
+
+                    <div class="rounded-2xl bg-gradient-to-br from-blush via-goldSoft to-blush p-4 border border-gold/40 text-center">
+                      <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1">One Last Surprise Packed For You ⌚</p>
+                      <p class="font-serif text-lg font-bold text-ink">See you soon in Hampi ✨</p>
+                      <p class="mt-1 text-xs text-muted leading-relaxed">A small reminder of every minute ahead of us is packed and waiting for your wrist.</p>
+                    </div>
+
+                    <button onclick="restartStory()" class="tap-cta w-full py-3.5 px-5 rounded-2xl bg-ink text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md cursor-pointer">
+                      ↺ Replay From Chapter 1
+                    </button>
+                  </div>
+                `
+                : ""
+            }
+          </section>
+        `;
+                return;
+            }
+
+            const pickedIdx = state.choicesByScreen[state.screenIndex];
+            const selectedChoice = pickedIdx !== undefined ? screen.choices[pickedIdx] : null;
+
+            const optionsHtml = screen.choices
+                .map((choice, idx) => {
+                    const isPicked = pickedIdx === idx;
+                    return `
+            <button
+              onclick="selectChoice(${idx})"
+              class="tap-option w-full text-left px-4 py-3.5 rounded-2xl border ${
+                isPicked ? "border-roseAccent bg-blush/75 shadow-xs" : "border-blushBorder bg-cream/90 hover:border-gold"
+              } flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <span class="text-xl shrink-0">${choice.emoji}</span>
+                <span class="text-[13.5px] font-medium text-ink leading-snug">${choice.label}</span>
+              </div>
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center ${
+                isPicked ? "border-roseAccent bg-roseAccent text-white" : "border-muted/35 text-transparent"
+              }">✓</span>
+            </button>
+          `;
+                })
+                .join("");
+
+            const reflectionHtml = selectedChoice
+                ? `
+          <div id="unlocked-reflection" class="mt-4 animate-stage rounded-2xl bg-goldSoft/80 border border-gold/45 p-4">
+            <p class="font-serif text-[16px] font-bold text-ink leading-snug">${selectedChoice.reactionTitle}</p>
+            <p class="mt-1 text-[13px] text-ink/85 leading-relaxed">${selectedChoice.reactionText}</p>
+            <button
+              onclick="goNext()"
+              class="tap-cta mt-4 w-full py-3.5 px-5 rounded-2xl bg-ink text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>${screen.type === "promise" ? "Unlock Your 26th Birthday Finale" : "Next Chapter"}</span>
+              <span>→</span>
+            </button>
+          </div>
+        `
+                : `
+          <p class="mt-4 text-center text-[11px] font-medium text-muted">
+            Tap a choice above to unlock the next chapter ✨
+          </p>
+        `;
+
+            stageContainer.innerHTML = `
+        <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border ${
+          screen.isLesson ? "border-gold/60" : "border-blushBorder"
+        }">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-widest ${
+              screen.isLesson ? "text-gold" : "text-roseAccent"
+            }">
+              ${screen.chapterNum || screen.eyebrow}
+            </p>
+            ${
+              state.screenIndex > 1
+                ? `<button onclick="goBack()" class="text-[11px] font-semibold text-muted hover:text-ink px-2 py-0.5 rounded-lg cursor-pointer">← Prev</button>`
+                : ""
+            }
+          </div>
+
+          <h2 class="font-serif fluid-h2 font-bold text-ink">${screen.title}</h2>
+          <p class="mt-2 text-[13.5px] sm:text-sm text-muted leading-relaxed">${screen.story || screen.subtitle}</p>
+          ${screen.mediaKey ? buildMediaFrame(screen.mediaKey) : ""}
+          ${screen.prompt ? `<p class="mt-3 text-xs font-bold uppercase tracking-wider text-ink/80">${screen.prompt}</p>` : ""}
+          <div class="mt-2.5 space-y-2.5">${optionsHtml}</div>
+          ${reflectionHtml}
+        </section>
+      `;
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", render);
+        } else {
+            render();
+        }
+    </script>
+</body>
+
+</html>
