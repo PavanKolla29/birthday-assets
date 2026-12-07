@@ -15,7 +15,6 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
-        /* Custom Color & Font Utilities */
         .font-sans { font-family: "Plus Jakarta Sans", sans-serif; }
         .font-serif { font-family: "Playfair Display", serif; }
 
@@ -51,7 +50,6 @@
         .shadow-polaroid { box-shadow: 0 12px 28px -6px rgba(35, 31, 32, 0.16); }
         .shadow-key { box-shadow: 0 4px 12px -2px rgba(35, 31, 32, 0.07); }
 
-        /* Strict Mobile Viewport & Zero Horizontal Overflow */
         html,
         body {
             width: 100%;
@@ -86,7 +84,7 @@
             line-height: 1.25;
         }
 
-        /* Animations */
+        /* Stage & Polaroid Animations */
         @keyframes stageFadeUp {
             0% { opacity: 0; transform: translateY(14px) scale(0.985); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -115,13 +113,42 @@
             100% { opacity: 0; transform: translateY(-24px) scale(1.45); }
         }
 
+        /* Bubu & Dudu Lively Character Animations */
+        @keyframes bdBounce {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            35% { transform: translateY(-7px) scale(0.97, 1.04); }
+            70% { transform: translateY(1px) scale(1.03, 0.97); }
+        }
+
+        @keyframes bdWiggle {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        @keyframes bdBonk {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(-28deg); }
+            60% { transform: rotate(18deg); }
+        }
+
+        @keyframes heartFloat {
+            0% { opacity: 0; transform: translateY(4px) scale(0.6); }
+            50% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-18px) scale(0.8); }
+        }
+
         .animate-stage { animation: stageFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .animate-shake { animation: shakeError 0.42s ease-in-out; }
         .polaroid-float { animation: polaroidFloat 5.5s ease-in-out infinite; }
         .candle-flame { animation: flameDance 0.85s infinite alternate ease-in-out; transform-origin: bottom center; }
         .wish-smoke { animation: wishSmoke 1.3s ease-out forwards; }
 
-        /* Thumb-Friendly Touch Targets */
+        .bd-bounce { animation: bdBounce 1.8s ease-in-out infinite; transform-origin: bottom center; }
+        .bd-wiggle { animation: bdWiggle 1.4s ease-in-out infinite; transform-origin: bottom center; }
+        .bd-bonk { animation: bdBonk 0.75s ease-in-out infinite; transform-origin: 85% 85%; }
+        .bd-heart-1 { animation: heartFloat 1.9s ease-out infinite; }
+        .bd-heart-2 { animation: heartFloat 1.9s ease-out 0.8s infinite; }
+
         .tap-option {
             min-height: 54px;
             touch-action: manipulation;
@@ -192,6 +219,208 @@
     </div>
 
     <script>
+        /**
+         * =========================================================================
+         * ANIMATED BUBU & DUDU COMPANION ENGINE (YOUTUBE-STYLE LIVELY ACTIONS)
+         * =========================================================================
+         */
+        function getBubuDuduScene(mood = "love") {
+            // Bubu = Cute White Bear (Vasavi), Dudu = Cute Brown Bear (Manu)
+            if (mood === "peek") {
+                return `
+                <div class="flex flex-col items-center justify-center mb-1">
+                    <svg width="136" height="74" viewBox="0 0 136 74" class="overflow-visible">
+                        <!-- Floating Hearts -->
+                        <text x="61" y="18" font-size="13" class="bd-heart-1">💗</text>
+                        <text x="72" y="14" font-size="11" class="bd-heart-2">✨</text>
+                        <!-- Dudu (Brown Bear) Peeking Left -->
+                        <g class="bd-wiggle">
+                            <circle cx="30" cy="30" r="9" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="58" cy="30" r="9" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="44" cy="48" rx="22" ry="19" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="37" cy="46" r="2.3" fill="#231F20"/>
+                            <circle cx="51" cy="46" r="2.3" fill="#231F20"/>
+                            <ellipse cx="32" cy="51" rx="3.5" ry="2" fill="#F29B9B" opacity="0.8"/>
+                            <ellipse cx="56" cy="51" rx="3.5" ry="2" fill="#F29B9B" opacity="0.8"/>
+                            <path d="M41 51 Q44 54 47 51" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Bubu (White Bear) Peeking Right -->
+                        <g class="bd-bounce">
+                            <circle cx="78" cy="30" r="9" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="106" cy="30" r="9" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="92" cy="48" rx="22" ry="19" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="85" cy="46" r="2.3" fill="#231F20"/>
+                            <circle cx="99" cy="46" r="2.3" fill="#231F20"/>
+                            <ellipse cx="80" cy="51" rx="3.5" ry="2" fill="#F29B9B" opacity="0.85"/>
+                            <ellipse cx="104" cy="51" rx="3.5" ry="2" fill="#F29B9B" opacity="0.85"/>
+                            <path d="M89 51 Q92 54 95 51" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Paws on ledge -->
+                        <ellipse cx="34" cy="66" rx="7" ry="4.5" fill="#B07D5B" stroke="#3A2618" stroke-width="2"/>
+                        <ellipse cx="54" cy="66" rx="7" ry="4.5" fill="#B07D5B" stroke="#3A2618" stroke-width="2"/>
+                        <ellipse cx="82" cy="66" rx="7" ry="4.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                        <ellipse cx="102" cy="66" rx="7" ry="4.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                    </svg>
+                </div>`;
+            }
+
+            if (mood === "flowers") {
+                return `
+                <div class="flex flex-col items-center justify-center mb-2">
+                    <svg width="150" height="86" viewBox="0 0 150 86" class="overflow-visible">
+                        <text x="68" y="16" font-size="14" class="bd-heart-1">💖</text>
+                        <!-- Dudu offering bouquet -->
+                        <g class="bd-wiggle">
+                            <circle cx="34" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="60" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="47" cy="41" rx="20" ry="18" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="47" cy="66" rx="17" ry="15" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="41" cy="39" r="2.2" fill="#231F20"/>
+                            <circle cx="53" cy="39" r="2.2" fill="#231F20"/>
+                            <path d="M44 44 Q47 47 50 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Bouquet in middle -->
+                        <g class="bd-bounce">
+                            <polygon points="69,66 81,66 75,50" fill="#F9F0DF" stroke="#C8923E" stroke-width="1.8"/>
+                            <circle cx="71" cy="47" r="5" fill="#D95D67"/>
+                            <circle cx="79" cy="47" r="5" fill="#F59E0B"/>
+                            <circle cx="75" cy="42" r="5" fill="#EC4899"/>
+                        </g>
+                        <!-- Bubu happy bounce -->
+                        <g class="bd-bounce">
+                            <circle cx="90" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="116" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="103" cy="41" rx="20" ry="18" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="103" cy="66" rx="17" ry="15" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <path d="M95 39 Q98 35 101 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M105 39 Q108 35 111 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <ellipse cx="92" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <ellipse cx="114" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <path d="M100 44 Q103 48 106 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>`;
+            }
+
+            if (mood === "bonk") {
+                return `
+                <div class="flex flex-col items-center justify-center mb-2">
+                    <svg width="154" height="88" viewBox="0 0 154 88" class="overflow-visible">
+                        <text x="64" y="18" font-size="14" class="bd-heart-1">💢</text>
+                        <!-- Dudu ducking -->
+                        <g class="bd-wiggle">
+                            <circle cx="34" cy="30" r="8" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="58" cy="30" r="8" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="46" cy="47" rx="19" ry="17" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="46" cy="70" rx="16" ry="13" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <text x="37" y="49" font-size="9" font-weight="bold" fill="#231F20">&gt; &lt;</text>
+                            <circle cx="46" cy="54" r="2.5" fill="#3A2618"/>
+                        </g>
+                        <!-- Toy Bonk Hammer -->
+                        <g class="bd-bonk">
+                            <rect x="74" y="24" width="4" height="24" rx="2" fill="#C8923E" stroke="#3A2618" stroke-width="1.5"/>
+                            <rect x="65" y="16" width="22" height="11" rx="4" fill="#D95D67" stroke="#3A2618" stroke-width="1.8"/>
+                        </g>
+                        <!-- Bubu angry-cute cheeks -->
+                        <g class="bd-bounce">
+                            <circle cx="94" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="120" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="107" cy="41" rx="20" ry="18" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="107" cy="66" rx="17" ry="15" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <line x1="97" y1="36" x2="103" y2="39" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="117" y1="36" x2="111" y2="39" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="100" cy="41" r="2.2" fill="#231F20"/>
+                            <circle cx="114" cy="41" r="2.2" fill="#231F20"/>
+                            <ellipse cx="95" cy="45" rx="4" ry="2.5" fill="#F29B9B"/>
+                            <ellipse cx="119" cy="45" rx="4" ry="2.5" fill="#F29B9B"/>
+                            <path d="M103 47 Q107 43 111 47" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>`;
+            }
+
+            if (mood === "hug") {
+                return `
+                <div class="inline-flex items-center gap-2.5 bg-white/90 border border-blushBorder rounded-2xl px-3 py-1.5 mb-2 shadow-xs">
+                    <svg width="68" height="44" viewBox="0 0 68 44" class="overflow-visible shrink-0">
+                        <text x="28" y="10" font-size="10" class="bd-heart-1">🤍</text>
+                        <g class="bd-wiggle">
+                            <circle cx="15" cy="14" r="5.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="1.8"/>
+                            <circle cx="31" cy="14" r="5.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="1.8"/>
+                            <ellipse cx="23" cy="26" rx="14" ry="13" fill="#B07D5B" stroke="#3A2618" stroke-width="1.8"/>
+                            <path d="M18 25 Q20 28 22 25" fill="none" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+                        <g class="bd-bounce">
+                            <circle cx="37" cy="14" r="5.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.8"/>
+                            <circle cx="53" cy="14" r="5.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.8"/>
+                            <ellipse cx="45" cy="26" rx="14" ry="13" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.8"/>
+                            <path d="M46 25 Q48 28 50 25" fill="none" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+                            <ellipse cx="50" cy="29" rx="2.5" ry="1.5" fill="#F29B9B"/>
+                        </g>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-ink/85">Bubu & Dudu squishy hug locked in!</span>
+                </div>`;
+            }
+
+            if (mood === "party") {
+                return `
+                <div class="flex flex-col items-center justify-center mb-1">
+                    <svg width="160" height="82" viewBox="0 0 160 82" class="overflow-visible">
+                        <text x="20" y="18" font-size="13" class="bd-heart-1">🎉</text>
+                        <text x="128" y="18" font-size="13" class="bd-heart-2">✨</text>
+                        <!-- Dudu with Party Hat -->
+                        <g class="bd-bounce">
+                            <polygon points="48,6 41,20 55,20" fill="#D95D67" stroke="#3A2618" stroke-width="1.6"/>
+                            <circle cx="35" cy="25" r="8" fill="#9C6B4E" stroke="#3A2618" stroke-width="2"/>
+                            <circle cx="61" cy="25" r="8" fill="#9C6B4E" stroke="#3A2618" stroke-width="2"/>
+                            <ellipse cx="48" cy="41" rx="19" ry="17" fill="#B07D5B" stroke="#3A2618" stroke-width="2"/>
+                            <ellipse cx="48" cy="65" rx="16" ry="14" fill="#B07D5B" stroke="#3A2618" stroke-width="2"/>
+                            <path d="M40 39 Q43 35 46 39" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 39 Q53 35 56 39" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M45 44 Q48 48 51 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Bubu with Party Hat -->
+                        <g class="bd-wiggle">
+                            <polygon points="112,6 105,20 119,20" fill="#C8923E" stroke="#3A2618" stroke-width="1.6"/>
+                            <circle cx="99" cy="25" r="8" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                            <circle cx="125" cy="25" r="8" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                            <ellipse cx="112" cy="41" rx="19" ry="17" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                            <ellipse cx="112" cy="65" rx="16" ry="14" fill="#FFFFFF" stroke="#3A2618" stroke-width="2"/>
+                            <path d="M104 39 Q107 35 110 39" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M114 39 Q117 35 120 39" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+                            <ellipse cx="101" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <ellipse cx="123" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <path d="M109 44 Q112 48 115 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>`;
+            }
+
+            // Default "love" reaction badge inside chapter reflection box
+            return `
+            <div class="inline-flex items-center gap-2 bg-white/90 border border-gold/40 rounded-2xl px-3 py-1 mb-2 shadow-xs">
+                <svg width="62" height="40" viewBox="0 0 62 40" class="overflow-visible shrink-0">
+                    <text x="26" y="10" font-size="10" class="bd-heart-1">💕</text>
+                    <g class="bd-bounce">
+                        <circle cx="13" cy="13" r="5" fill="#9C6B4E" stroke="#3A2618" stroke-width="1.7"/>
+                        <circle cx="27" cy="13" r="5" fill="#9C6B4E" stroke="#3A2618" stroke-width="1.7"/>
+                        <ellipse cx="20" cy="24" rx="12" ry="11" fill="#B07D5B" stroke="#3A2618" stroke-width="1.7"/>
+                        <circle cx="16" cy="23" r="1.5" fill="#231F20"/>
+                        <circle cx="24" cy="23" r="1.5" fill="#231F20"/>
+                    </g>
+                    <g class="bd-wiggle">
+                        <circle cx="35" cy="13" r="5" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.7"/>
+                        <circle cx="49" cy="13" r="5" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.7"/>
+                        <ellipse cx="42" cy="24" rx="12" ry="11" fill="#FFFFFF" stroke="#3A2618" stroke-width="1.7"/>
+                        <circle cx="38" cy="23" r="1.5" fill="#231F20"/>
+                        <circle cx="46" cy="23" r="1.5" fill="#231F20"/>
+                        <ellipse cx="47" cy="26" rx="2.3" ry="1.4" fill="#F29B9B"/>
+                    </g>
+                </svg>
+                <span class="text-[11px] font-bold text-roseAccent">Dudu & Bubu approve! ✨</span>
+            </div>`;
+        }
+
         /**
          * =========================================================================
          * OPTIONAL SILENT LIVE PING (TELEGRAM BOT)
@@ -947,6 +1176,7 @@
               <div class="relative overflow-hidden rounded-xl aspect-[3/4] bg-ink">
                 <video
                   src="${src}"
+                  preload="metadata"
                   autoplay
                   loop
                   muted
@@ -1023,7 +1253,7 @@
 
                 stageContainer.innerHTML = `
           <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border border-blushBorder text-center">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush border border-blushBorder text-xl mb-3">🔐</div>
+            ${getBubuDuduScene("peek")}
             <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1">${screen.eyebrow}</p>
             <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
             <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">${screen.subtitle}</p>
@@ -1031,7 +1261,7 @@
             <p class="min-h-[20px] text-xs font-semibold ${state.passcodeError ? "text-roseAccent" : "text-muted"}">
               ${state.passcodeError ? "Oops! Wrong code — Hint: Your birthday date + My birthday date 😉" : ""}
             </p>
-            <div class="mt-4 grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto">${keypadHtml}</div>
+            <div class="mt-3 grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto">${keypadHtml}</div>
           </section>
         `;
                 return;
@@ -1041,7 +1271,7 @@
                 if (state.teaserRejected) {
                     stageContainer.innerHTML = `
             <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-card border border-blushBorder text-center">
-              <div class="text-4xl mb-3">🤨</div>
+              ${getBubuDuduScene("bonk")}
               <h2 class="font-serif fluid-h2 font-bold text-ink">Dippa Pagulthadhi.. Open Cheyy</h2>
               <button onclick="handleTeaserReset()" class="tap-cta mt-6 w-full py-4 px-6 rounded-2xl bg-roseAccent text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer">
                 Sarle voyy Chiraku padamaka, Open Chestha Le →
@@ -1053,7 +1283,7 @@
 
                 stageContainer.innerHTML = `
           <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-card border border-blushBorder text-center">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-goldSoft border border-gold/40 text-2xl mb-4">💌</div>
+            ${getBubuDuduScene("flowers")}
             <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1.5">${screen.eyebrow}</p>
             <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
             <p class="mt-3 text-sm text-muted leading-relaxed">${screen.subtitle}</p>
@@ -1069,9 +1299,10 @@
             if (screen.type === "finale") {
                 stageContainer.innerHTML = `
           <section class="animate-stage bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border border-blushBorder">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1.5">${screen.eyebrow}</p>
-            <h1 class="font-serif fluid-h1 font-bold text-ink">${screen.title}</h1>
-            <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">${screen.subtitle}</p>
+            ${getBubuDuduScene("party")}
+            <p class="text-[11px] font-bold uppercase tracking-widest text-roseAccent mb-1.5 text-center">${screen.eyebrow}</p>
+            <h1 class="font-serif fluid-h1 font-bold text-ink text-center">${screen.title}</h1>
+            <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed text-center">${screen.subtitle}</p>
 
             <div class="mt-4 flex flex-col items-center justify-center bg-blush/70 rounded-2xl p-5 border border-blushBorder">
               <div onclick="blowCandle()" role="button" tabindex="0" aria-label="Tap to blow out the 26th birthday candle" class="cursor-pointer flex flex-col items-center select-none py-1.5 px-6">
@@ -1171,9 +1402,12 @@
                 })
                 .join("");
 
+            const reactionMood = (screen.isLesson || screen.type === "promise") ? "hug" : "love";
+
             const reflectionHtml = selectedChoice
                 ? `
           <div id="unlocked-reflection" class="mt-4 animate-stage rounded-2xl bg-goldSoft/80 border border-gold/45 p-4">
+            ${getBubuDuduScene(reactionMood)}
             <p class="font-serif text-[16px] font-bold text-ink leading-snug">${selectedChoice.reactionTitle}</p>
             <p class="mt-1 text-[13px] text-ink/85 leading-relaxed">${selectedChoice.reactionText}</p>
             <button
