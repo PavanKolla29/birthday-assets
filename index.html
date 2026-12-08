@@ -220,10 +220,10 @@
     <script>
         /**
          * =========================================================================
-         * ANIMATED BUBU & DUDU COMPANION ENGINE
+         * ANIMATED MANU & AMMULU COMPANION ENGINE
          * =========================================================================
          */
-        function getBubuDuduScene(mood = "love") {
+        function getBubuDuduScene(mood = "love", customText = "") {
             if (mood === "peek") {
                 return `
                 <div class="flex flex-col items-center justify-center mb-1">
@@ -328,6 +328,7 @@
             }
 
             if (mood === "hug") {
+                const label = customText || "Manu & Ammulu squishy hug locked in! 🤍";
                 return `
                 <div class="inline-flex items-center gap-2.5 bg-white/90 border border-blushBorder rounded-2xl px-3 py-1.5 mb-2 shadow-xs">
                     <svg width="68" height="44" viewBox="0 0 68 44" class="overflow-visible shrink-0">
@@ -346,7 +347,7 @@
                             <ellipse cx="50" cy="29" rx="2.5" ry="1.5" fill="#F29B9B"/>
                         </g>
                     </svg>
-                    <span class="text-[11px] font-semibold text-ink/85">Bubu & Dudu squishy hug locked in!</span>
+                    <span class="text-[11px] font-semibold text-ink/85">${label}</span>
                 </div>`;
             }
 
@@ -382,6 +383,7 @@
                 </div>`;
             }
 
+            const label = customText || "Manu & Ammulu approve! ✨";
             return `
             <div class="inline-flex items-center gap-2 bg-white/90 border border-gold/40 rounded-2xl px-3 py-1 mb-2 shadow-xs">
                 <svg width="62" height="40" viewBox="0 0 62 40" class="overflow-visible shrink-0">
@@ -402,7 +404,7 @@
                         <ellipse cx="47" cy="26" rx="2.3" ry="1.4" fill="#F29B9B"/>
                     </g>
                 </svg>
-                <span class="text-[11px] font-bold text-roseAccent">Dudu & Bubu approve! ✨</span>
+                <span class="text-[11px] font-bold text-roseAccent">${label}</span>
             </div>`;
         }
 
@@ -523,7 +525,7 @@
 
         /**
          * =========================================================================
-         * COMPLETE 18-STEP INTERACTIVE STORY FLOW
+         * COMPLETE 18-STEP INTERACTIVE STORY FLOW (MANU & AMMULU DYNAMIC BADGES)
          * =========================================================================
          */
         const SCREENS = [
@@ -546,19 +548,21 @@
                 shortName: "01 • Train Berth",
                 chapterNum: "Chapter 01 of 14",
                 title: "The Train Berth",
-                story: "Anaganaga CCPD, anukokunda spontaneous November trip to Tirumala, thamariki emo ticket ledhu, Giving up my berth and sleeping down on the floor edge felt like the simplest thing I can do at that point in time—little did I know that was the night you fell for me.",
+                story: "Anaganaga CCPD, anukokunda spontaneous November trip to Tirumala, thamariki emo ticket ledhu, Giving up my berth and sleeping down on the floor felt like the simplest thing I can do at that point in time—little did I know that was the night you fell for me.",
                 mediaKey: "ch1_berth",
                 prompt: "Be honest—what were you thinking when I took the floor?",
                 choices: [
                     {
                         emoji: "🥹",
                         label: "“Okay… this guy actually cares without showing off”",
+                        badgeText: "Manu & Ammulu — pure care unlocked! 🥹",
                         reactionTitle: "Ofcourse! enni sarlu cheppali bey nuvvante caring ani.. Aa navvu chudu, kalmasham lekunda..",
                         reactionText: "Jeevitham lo marchipoleni sleep adhi... Bondam ga"
                     },
                     {
                         emoji: "😂",
                         label: "“Asala akkada evadaina padukuntada ?”",
+                        badgeText: "Manu's floor duty = Ammulu's comfort! 🚆",
                         reactionTitle: "Nannu nammi vachinapudu, mee comfort ki ibbandhi endhuku untadhi..",
                         reactionText: "Overthink cheyakunda... padha next chapter ki.. Dubki"
                     }
@@ -576,12 +580,14 @@
                     {
                         emoji: "✨",
                         label: "How effortless and happy we already looked",
+                        badgeText: "Manu & Ammulu — Frame #1 magic! ✨",
                         reactionTitle: "Zero awkwardness from day one.",
                         reactionText: "Two years later, I still love looking back at where frame #1 started."
                     },
                     {
                         emoji: "👕",
                         label: "That blue plaid shirt making a comeback later!",
+                        badgeText: "Ammulu's sharp detective eyes! 👀",
                         reactionTitle: "Good eye, detective!",
                         reactionText: "Spoiler alert: that shirt makes a very special reappearance in 2026."
                     }
@@ -599,12 +605,14 @@
                     {
                         emoji: "⚡",
                         label: "Walking the hills together with zero rush",
+                        badgeText: "Manu & Ammulu — Tirumala core memory! ⚡",
                         reactionTitle: "Core memory unlocked.",
                         reactionText: "Every step of that trip felt like the start of a whole new chapter."
                     },
                     {
                         emoji: "🙏",
                         label: "Starting our story with Tirumala blessings",
+                        badgeText: "Blessed beginning for Manu & Ammulu! 🙏",
                         reactionTitle: "The best beginning we could ask for.",
                         reactionText: "Through every high and low over the past two years, I'm grateful our story started right there."
                     }
@@ -622,12 +630,14 @@
                     {
                         emoji: "😄",
                         label: "Unfiltered, zero-worry happiness",
+                        badgeText: "Ammulu's best laugh = Manu's favorite! 😄",
                         reactionTitle: "One of my favorite laughs of yours.",
                         reactionText: "Whenever life feels noisy, this photo reminds me how light we feel when we're just enjoying the moment."
                     },
                     {
                         emoji: "🌬️",
                         label: "Chaotic hilltop wind + peak smiles",
+                        badgeText: "Manu & Ammulu — 10/10 candid vibes! 🌬️",
                         reactionTitle: "10/10 candid perfection.",
                         reactionText: "No poses needed—just pure joy."
                     }
@@ -645,12 +655,14 @@
                     {
                         emoji: "💙",
                         label: "A quiet promise before distance began",
+                        badgeText: "Manu & Ammulu's #1 anchor frame! 💙",
                         reactionTitle: "Even my chat wallpaper agrees!",
                         reactionText: "Leaving campus on Dec 9 and starting work on your birthday (Dec 11) was bittersweet, because it meant stepping into the real world to build a future for us."
                     },
                     {
                         emoji: "🌅",
                         label: "Calmness—no matter how busy life gets",
+                        badgeText: "Ammulu = Manu's favorite safe place! 🌅",
                         reactionTitle: "My favorite safe place.",
                         reactionText: "No matter which city we're in, sitting next to you still feels just like this afternoon."
                     }
@@ -668,12 +680,14 @@
                     {
                         emoji: "🥰",
                         label: "Worth the wait—10/10 would repeat",
+                        badgeText: "Manu & Ammulu — 10/10 first date! 🥰",
                         reactionTitle: "Best date decision ever.",
                         reactionText: "Seeing you smile like that across the table made every kilometer worth it."
                     },
                     {
                         emoji: "🍽️",
                         label: "Great company + good food = unbeatable",
+                        badgeText: "Official rule locked for Chapter 26! 🍽️",
                         reactionTitle: "And we’re never skipping good meals!",
                         reactionText: "Consider that an official rule for Chapter 26 too."
                     }
@@ -691,12 +705,14 @@
                     {
                         emoji: "🎓",
                         label: "Surreal—all the late nights finally paid off",
+                        badgeText: "Manu is endlessly proud of Ammulu! 🎓",
                         reactionTitle: "You earned every bit of it.",
                         reactionText: "I’m endlessly proud of the engineer and person you are, Ammulu."
                     },
                     {
                         emoji: "🤝",
                         label: "Even better getting to celebrate it together",
+                        badgeText: "Manu & Ammulu — cheering together always! 🤝",
                         reactionTitle: "Always in your corner.",
                         reactionText: "Through every degree, job switch, and milestone ahead—I'll always be cheering the loudest for you."
                     }
@@ -714,12 +730,14 @@
                     {
                         emoji: "☀️",
                         label: "Turning any ordinary afternoon into a memory",
+                        badgeText: "Manu & Ammulu — golden hour magic! ☀️",
                         reactionTitle: "Every single time.",
                         reactionText: "You bring warmth wherever we go."
                     },
                     {
                         emoji: "💬",
                         label: "Talking for hours without ever running out of things to say",
+                        badgeText: "Non-stop Manu & Ammulu banter! 💬",
                         reactionTitle: "My favorite conversation partner.",
                         reactionText: "Five minutes with you always turns into an hour."
                     }
@@ -738,12 +756,14 @@
                     {
                         emoji: "🤍",
                         label: "“Anger will never again touch my words or gifts”",
+                        badgeText: "Manu's promise to Ammulu — sealed with respect 🤍",
                         reactionTitle: "I respect your dignity and self-respect deeply.",
                         reactionText: "You didn't deserve that moment, and I never want you to carry that hurt again. Whatever I give you—my time, my support, or a gift—comes purely from love, never conditions."
                     },
                     {
                         emoji: "🌱",
                         label: "“When things get heated, we pause and talk calmly”",
+                        badgeText: "Manu & Ammulu — growing stronger together 🌱",
                         reactionTitle: "We grow better together—not apart.",
                         reactionText: "Every rough patch over the last two years taught me how precious your heart is. I'm committed to handling tough moments with patience and maturity."
                     }
@@ -761,12 +781,14 @@
                     {
                         emoji: "🏛️",
                         label: "Golden sunsets, ancient ruins & weekend trips",
+                        badgeText: "Hampi Polaroids loading for Manu & Ammulu! 📸",
                         reactionTitle: "Pack your bags—Hampi is calling!",
                         reactionText: "Plenty of fresh instant frames waiting for this weekend."
                     },
                     {
                         emoji: "🍰",
                         label: "Everyday coffee dates & silly candid faces",
+                        badgeText: "Manu & Ammulu's silly album in progress! 🍰",
                         reactionTitle: "The little everyday moments are the best ones.",
                         reactionText: "Here’s to filling an entire album together."
                     }
@@ -784,12 +806,14 @@
                     {
                         emoji: "🤿",
                         label: "Even underwater, we’ve always got each other’s back",
+                        badgeText: "Manu & Ammulu — dive buddies for life! 🤿",
                         reactionTitle: "Best dive buddy for life.",
                         reactionText: "No matter how deep or unfamiliar the waters get, I'm holding right onto your arm."
                     },
                     {
                         emoji: "✌️",
                         label: "We will always find a way to pose for the camera!",
+                        badgeText: "10/10 underwater peace sign execution! ✌️",
                         reactionTitle: "Priority #1: peace sign underwater.",
                         reactionText: "Iconic frame, 10/10 execution."
                     }
@@ -807,12 +831,14 @@
                     {
                         emoji: "😂",
                         label: "“Never miss a good camera angle, even on CCTV!”",
+                        badgeText: "Ammulu = Certified Camera 01 Superstar! 😂",
                         reactionTitle: "Only you could turn security footage into a cute photo!",
                         reactionText: "This still makes me burst out laughing every single time I see it."
                     },
                     {
                         emoji: "🎒",
                         label: "“Supervising while you handled the luggage”",
+                        badgeText: "Manu carries bags, Ammulu brings smiles! 🎒",
                         reactionTitle: "Best supervisor on the trip.",
                         reactionText: "Always happy to carry the bags while you bring the smiles."
                     }
@@ -830,12 +856,14 @@
                     {
                         emoji: "🕌",
                         label: "Same warmth, deeper understanding",
+                        badgeText: "2024 to 2026 — Manu & Ammulu full circle! 🕌",
                         reactionTitle: "From college classmates to real partners.",
                         reactionText: "Every trip, every call, and every hurdle only made what we have more real."
                     },
                     {
                         emoji: "💪",
                         label: "Standing side-by-side through every phase",
+                        badgeText: "Always arm-in-arm — Manu & Ammulu! 💪",
                         reactionTitle: "Always arm-in-arm.",
                         reactionText: "That’s exactly how I want us walking into everything ahead."
                     }
@@ -853,12 +881,14 @@
                     {
                         emoji: "😈",
                         label: "“The ghost never stood a chance against me”",
+                        badgeText: "Fearless Ammulu 1 — Haunted Ghost 0! 😈",
                         reactionTitle: "Certified fearless—and endlessly adorable.",
                         reactionText: "That grin right after the jump-scare is pure magic."
                     },
                     {
                         emoji: "🤣",
                         label: "“Look at you laughing harder than me!”",
+                        badgeText: "Manu & Ammulu — non-stop laughs! 🤣",
                         reactionTitle: "Caught on video!",
                         reactionText: "Making you laugh like that is still my favorite thing in the world."
                     }
@@ -874,12 +904,14 @@
                     {
                         emoji: "🤝",
                         label: "Whenever stress or distance hits, we talk calmly instead of pulling away",
+                        badgeText: "Manu & Ammulu — always on the same team! 🤝",
                         reactionTitle: "Locked in—always on the same team.",
                         reactionText: "No matter how busy work, exams, or family conversations get, we face everything together—never against each other."
                     },
                     {
                         emoji: "💛",
                         label: "We protect each other’s peace, health, and happiness first",
+                        badgeText: "Manu & Ammulu's #1 rule for Chapter 26! 💛",
                         reactionTitle: "My #1 priority for your 26th year.",
                         reactionText: "Proper meals, less stress, more laughter, and building a steady, happy life side by side."
                     }
@@ -1458,7 +1490,7 @@
             const reflectionHtml = selectedChoice
                 ? `
           <div id="unlocked-reflection" class="mt-4 animate-stage rounded-2xl bg-goldSoft/80 border border-gold/45 p-4">
-            ${getBubuDuduScene(reactionMood)}
+            ${getBubuDuduScene(reactionMood, selectedChoice.badgeText)}
             <p class="font-serif text-[16px] font-bold text-ink leading-snug">${selectedChoice.reactionTitle}</p>
             <p class="mt-1 text-[13px] text-ink/85 leading-relaxed">${selectedChoice.reactionText}</p>
             <button
