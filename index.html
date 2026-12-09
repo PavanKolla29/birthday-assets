@@ -437,7 +437,6 @@
         /**
          * =========================================================================
          * MEDIA_CONFIG — 26 MEMORIES FOR HER 26TH BIRTHDAY
-         * (ch01–ch14 already filled; paste your 12 remaining GitHub image URLs into ch15–ch26!)
          * =========================================================================
          */
         const MEDIA_CONFIG = {
@@ -525,7 +524,6 @@
                 dateBadge: "Aug 24, 2026",
                 caption: "My Devil — even the haunted mirror couldn't out-scare you 😈"
             },
-            /* --- PASTE YOUR NEXT 12 PHOTO LINKS BELOW (ch15 to ch26) --- */
             ch15: {
                 type: "image",
                 file: "photo_15.jpg",
@@ -1041,7 +1039,6 @@
                     }
                 ]
             },
-            /* --- MEMORIES 15 TO 26 (EDIT CLUES/TITLES TO MATCH YOUR 12 NEW PHOTOS) --- */
             {
                 type: "memory_game",
                 shortName: "15 • Memory #15",
@@ -1770,11 +1767,10 @@
             const item = MEDIA_CONFIG[mediaKey];
             if (!item) return "";
 
-            // Blindfolded Mystery Polaroid before she makes her guess!
             if (!isRevealed) {
                 return `
                 <div class="my-4 flex justify-center">
-                    <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border-2 border-dashed border-roseAccent/50 w-full max-w-[290px]">
+                    <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border-2 border-dashed border-roseAccent/50 w-full max-w-[310px]">
                         <div class="relative overflow-hidden rounded-xl aspect-[4/4.2] bg-gradient-to-br from-blush via-goldSoft to-blush flex flex-col items-center justify-center p-5 text-center">
                             <span class="text-4xl mb-2">🙈</span>
                             <p class="font-serif text-base font-bold text-ink">Hidden Memory</p>
@@ -1792,11 +1788,12 @@
             const src = item.file;
             const fallbackUrl = `https://placehold.co/700x760/FDF2F2/6B6264?text=${encodeURIComponent(item.file)}`;
 
+            // Full uncropped original aspect ratio for videos
             if (item.type === "video") {
                 return `
           <div class="my-4 flex justify-center animate-stage">
-            <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[290px]">
-              <div class="relative overflow-hidden rounded-xl aspect-[3/4] bg-ink">
+            <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[330px]">
+              <div class="relative overflow-hidden rounded-xl bg-ink">
                 <video
                   src="${src}"
                   preload="metadata"
@@ -1806,9 +1803,9 @@
                   playsinline
                   controls
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  class="w-full h-full object-cover"
+                  class="w-full h-auto max-h-[62vh] object-contain block mx-auto"
                 ></video>
-                <div style="display:none" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-blush text-muted text-xs">
+                <div style="display:none" class="w-full py-12 flex-col items-center justify-center p-4 text-center bg-blush text-muted text-xs">
                   <span class="text-2xl mb-1.5">🎬</span>
                   <span class="font-semibold text-ink break-all">${item.file}</span>
                 </div>
@@ -1824,15 +1821,16 @@
         `;
             }
 
+            // Full uncropped original aspect ratio for photos
             return `
         <div class="my-4 flex justify-center animate-stage">
-          <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[290px]">
-            <div class="relative overflow-hidden rounded-xl aspect-[4/4.35] bg-blush">
+          <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[330px]">
+            <div class="relative overflow-hidden rounded-xl bg-blush/50">
               <img
                 src="${src}"
                 alt="${item.caption}"
                 onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                class="w-full h-full object-cover"
+                class="w-full h-auto max-h-[62vh] object-contain block mx-auto"
               />
               <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-ink shadow-xs">
                 ${item.dateBadge}
@@ -1999,9 +1997,6 @@
                 return;
             }
 
-            // =========================================================================
-            // RENDER BLINDFOLD MEMORY GAME OR PROMISE SCREEN
-            // =========================================================================
             const pickedIdx = state.choicesByScreen[state.screenIndex];
             const selectedChoice = pickedIdx !== undefined ? screen.choices[pickedIdx] : null;
             const isMemoryGame = screen.type === "memory_game";
