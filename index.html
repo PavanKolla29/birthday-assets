@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <!-- Canvas Confetti -->
+    <!-- Canvas Confetti (Reserved for Vault Unlock & 26th Birthday Finale) -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
@@ -135,6 +135,97 @@
             100% { opacity: 0; transform: translateY(-18px) scale(0.8); }
         }
 
+        /* =====================================================================
+           LIVELY SCREEN OVERLAY ANIMATIONS (BALLOONS, HEARTS, BEARS POP-UP)
+           ===================================================================== */
+        @keyframes balloonRisePop {
+            0% {
+                opacity: 0;
+                transform: translateY(105vh) translateX(0) scale(0.75) rotate(-5deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(35vh) translateX(var(--sway, 16px)) scale(1.04) rotate(5deg);
+            }
+            84% {
+                opacity: 1;
+                transform: translateY(18vh) translateX(calc(var(--sway, 16px) * -0.5)) scale(1.25) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(12vh) scale(1.65);
+            }
+        }
+
+        @keyframes floatParticleRise {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.5) rotate(0deg);
+            }
+            25% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.95;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-240px) translateX(var(--sway, 20px)) scale(1.25) rotate(18deg);
+            }
+        }
+
+        @keyframes bearPopupStage {
+            0% {
+                opacity: 0;
+                transform: translateY(38px) scale(0.72);
+            }
+            16% {
+                opacity: 1;
+                transform: translateY(-6px) scale(1.04);
+            }
+            24% {
+                transform: translateY(0) scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-18px) scale(0.92);
+            }
+        }
+
+        .balloon-item {
+            position: fixed;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 60;
+            animation: balloonRisePop var(--dur, 2.2s) cubic-bezier(0.22, 0.85, 0.36, 1) var(--delay, 0s) forwards;
+        }
+
+        .particle-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatParticleRise var(--dur, 1.9s) ease-out var(--delay, 0s) forwards;
+        }
+
+        .bear-stage-popup {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 18%;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 65;
+            animation: bearPopupStage 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         .animate-stage { animation: stageFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .animate-shake { animation: shakeError 0.42s ease-in-out; }
         .polaroid-float { animation: polaroidFloat 5.5s ease-in-out infinite; }
@@ -172,6 +263,9 @@
 </head>
 
 <body class="text-ink font-sans selection:bg-goldSoft selection:text-ink">
+    <!-- DYNAMIC CELEBRATION OVERLAY LAYER -->
+    <div id="fx-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-50"></div>
+
     <div class="app-shell w-full max-w-md mx-auto flex flex-col justify-between">
         <!-- TOP HEADER -->
         <header class="w-full py-1.5 flex items-center justify-between gap-2">
@@ -220,7 +314,186 @@
     <script>
         /**
          * =========================================================================
-         * ANIMATED MANU & AMMULU COMPANION ENGINE
+         * CONTEXT-AWARE BIRTHDAY FX ENGINE (BALLOONS, HEARTS, SPARKLES, BEAR SCENES)
+         * =========================================================================
+         */
+        function triggerChoiceCelebration(fxType = "balloons", popupCaption = "") {
+            const layer = document.getElementById("fx-layer");
+            if (!layer) return;
+            layer.innerHTML = "";
+
+            // 1. Rising Birthday Balloons that float up and pop!
+            if (fxType === "balloons") {
+                const colors = ["#D95D67", "#C8923E", "#F472B6", "#FB7185", "#FBBF24", "#A78BFA"];
+                for (let i = 0; i < 11; i++) {
+                    const left = 6 + (i * 8.5) + (Math.random() * 4 - 2);
+                    const sway = (Math.random() * 44 - 22).toFixed(0) + "px";
+                    const delay = (Math.random() * 0.45).toFixed(2) + "s";
+                    const dur = (1.8 + Math.random() * 0.75).toFixed(2) + "s";
+                    const color = colors[i % colors.length];
+                    const size = 34 + Math.floor(Math.random() * 14);
+
+                    const el = document.createElement("div");
+                    el.className = "balloon-item";
+                    el.style.left = `${left}%`;
+                    el.style.setProperty("--sway", sway);
+                    el.style.setProperty("--delay", delay);
+                    el.style.setProperty("--dur", dur);
+                    el.innerHTML = `
+                        <svg width="${size}" height="${Math.round(size * 1.45)}" viewBox="0 0 40 58" class="overflow-visible drop-shadow-sm">
+                            <ellipse cx="20" cy="19" rx="16" ry="18" fill="${color}" stroke="#231F20" stroke-width="1.4"/>
+                            <ellipse cx="14" cy="12" rx="4" ry="6" fill="#FFFFFF" opacity="0.38" transform="rotate(-20 14 12)"/>
+                            <polygon points="17,37 23,37 20,41" fill="${color}"/>
+                            <path d="M20 41 Q16 48 21 56" fill="none" stroke="#6B6264" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    `;
+                    layer.appendChild(el);
+                }
+                setTimeout(() => { layer.innerHTML = ""; }, 3000);
+                return;
+            }
+
+            // 2. Floating Hearts & Love Burst
+            if (fxType === "hearts") {
+                const emojis = ["💖", "💗", "🤍", "💕", "🥰", "✨"];
+                for (let i = 0; i < 14; i++) {
+                    const left = 10 + Math.random() * 80;
+                    const bottom = 15 + Math.random() * 35;
+                    const sway = (Math.random() * 50 - 25).toFixed(0) + "px";
+                    const delay = (Math.random() * 0.4).toFixed(2) + "s";
+                    const dur = (1.5 + Math.random() * 0.7).toFixed(2) + "s";
+
+                    const el = document.createElement("div");
+                    el.className = "particle-item text-2xl sm:text-3xl";
+                    el.style.left = `${left}%`;
+                    el.style.bottom = `${bottom}%`;
+                    el.style.setProperty("--sway", sway);
+                    el.style.setProperty("--delay", delay);
+                    el.style.setProperty("--dur", dur);
+                    el.textContent = emojis[i % emojis.length];
+                    layer.appendChild(el);
+                }
+                setTimeout(() => { layer.innerHTML = ""; }, 2600);
+                return;
+            }
+
+            // 3. Golden Sparkles & Magic Stars
+            if (fxType === "sparkles") {
+                const emojis = ["✨", "🌟", "💫", "⚡", "🎉", "💛"];
+                for (let i = 0; i < 14; i++) {
+                    const left = 8 + Math.random() * 84;
+                    const bottom = 18 + Math.random() * 40;
+                    const sway = (Math.random() * 40 - 20).toFixed(0) + "px";
+                    const delay = (Math.random() * 0.35).toFixed(2) + "s";
+                    const dur = (1.4 + Math.random() * 0.65).toFixed(2) + "s";
+
+                    const el = document.createElement("div");
+                    el.className = "particle-item text-2xl";
+                    el.style.left = `${left}%`;
+                    el.style.bottom = `${bottom}%`;
+                    el.style.setProperty("--sway", sway);
+                    el.style.setProperty("--delay", delay);
+                    el.style.setProperty("--dur", dur);
+                    el.textContent = emojis[i % emojis.length];
+                    layer.appendChild(el);
+                }
+                setTimeout(() => { layer.innerHTML = ""; }, 2400);
+                return;
+            }
+
+            // 4. On-Screen Manu & Ammulu Character Pop-Up Stage (Bear Scenes!)
+            const stageWrap = document.createElement("div");
+            stageWrap.className = "bear-stage-popup px-4";
+
+            let sceneSvg = "";
+            if (fxType === "bear_hug") {
+                sceneSvg = `
+                    <svg width="160" height="86" viewBox="0 0 160 86" class="overflow-visible">
+                        <text x="72" y="14" font-size="15" class="bd-heart-1">🤍</text>
+                        <text x="52" y="20" font-size="12" class="bd-heart-2">✨</text>
+                        <g class="bd-wiggle">
+                            <circle cx="46" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="72" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="59" cy="41" rx="20" ry="18" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="59" cy="66" rx="17" ry="15" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <path d="M51 39 Q54 43 57 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M61 39 Q64 43 67 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+                        <g class="bd-bounce">
+                            <circle cx="88" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="114" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="101" cy="41" rx="20" ry="18" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="101" cy="66" rx="17" ry="15" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <path d="M93 39 Q96 43 99 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M103 39 Q106 43 109 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <ellipse cx="111" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                        </g>
+                    </svg>`;
+            } else if (fxType === "bear_laugh") {
+                sceneSvg = `
+                    <svg width="160" height="86" viewBox="0 0 160 86" class="overflow-visible">
+                        <text x="22" y="20" font-size="14" class="bd-heart-1">🤣</text>
+                        <text x="126" y="20" font-size="14" class="bd-heart-2">😂</div>
+                        <g class="bd-bounce">
+                            <circle cx="36" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="62" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="49" cy="41" rx="20" ry="18" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="49" cy="66" rx="17" ry="15" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <text x="38" y="42" font-size="9" font-weight="bold" fill="#231F20">&gt; &lt;</text>
+                            <ellipse cx="49" cy="48" rx="5" ry="4" fill="#D95D67"/>
+                        </g>
+                        <g class="bd-wiggle">
+                            <circle cx="96" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="122" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="109" cy="41" rx="20" ry="18" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="109" cy="66" rx="17" ry="15" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <text x="98" y="42" font-size="9" font-weight="bold" fill="#231F20">&gt; &lt;</text>
+                            <ellipse cx="109" cy="48" rx="5" ry="4" fill="#D95D67"/>
+                        </g>
+                    </svg>`;
+            } else {
+                // Default "bear_cheer" (jumping with flowers/hearts)
+                sceneSvg = `
+                    <svg width="160" height="86" viewBox="0 0 160 86" class="overflow-visible">
+                        <text x="72" y="14" font-size="15" class="bd-heart-1">💖</text>
+                        <text x="26" y="18" font-size="12" class="bd-heart-2">✨</text>
+                        <text x="124" y="18" font-size="12" class="bd-heart-1">🎈</text>
+                        <g class="bd-bounce">
+                            <circle cx="36" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="62" cy="24" r="8.5" fill="#9C6B4E" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="49" cy="41" rx="20" ry="18" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="49" cy="66" rx="17" ry="15" fill="#B07D5B" stroke="#3A2618" stroke-width="2.2"/>
+                            <path d="M41 39 Q44 35 47 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M51 39 Q54 35 57 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M46 44 Q49 48 52 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <g class="bd-wiggle">
+                            <circle cx="96" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <circle cx="122" cy="24" r="8.5" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="109" cy="41" rx="20" ry="18" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <ellipse cx="109" cy="66" rx="17" ry="15" fill="#FFFFFF" stroke="#3A2618" stroke-width="2.2"/>
+                            <path d="M101 39 Q104 35 107 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M111 39 Q114 35 117 39" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                            <ellipse cx="98" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <ellipse cx="120" cy="44" rx="3.5" ry="2" fill="#F29B9B"/>
+                            <path d="M106 44 Q109 48 112 44" fill="none" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>`;
+            }
+
+            stageWrap.innerHTML = `
+                <div class="bg-white/95 backdrop-blur-md border-2 border-roseAccent rounded-3xl px-5 py-3 shadow-2xl flex flex-col items-center text-center max-w-[280px]">
+                    ${sceneSvg}
+                    ${popupCaption ? `<p class="mt-1 text-xs font-bold text-ink leading-snug">${popupCaption}</p>` : ""}
+                </div>
+            `;
+            layer.appendChild(stageWrap);
+            setTimeout(() => { layer.innerHTML = ""; }, 2400);
+        }
+
+        /**
+         * =========================================================================
+         * ANIMATED MANU & AMMULU COMPANION ENGINE (INLINE BADGES & HEADERS)
          * =========================================================================
          */
         function getBubuDuduScene(mood = "love", customText = "") {
@@ -525,7 +798,8 @@
 
         /**
          * =========================================================================
-         * COMPLETE 18-STEP INTERACTIVE STORY FLOW (MANU & AMMULU DYNAMIC BADGES)
+         * COMPLETE 18-STEP INTERACTIVE STORY FLOW
+         * fx options: "balloons" | "hearts" | "sparkles" | "bear_cheer" | "bear_hug" | "bear_laugh"
          * =========================================================================
          */
         const SCREENS = [
@@ -554,6 +828,7 @@
                 choices: [
                     {
                         emoji: "🥹",
+                        fx: "hearts",
                         label: "“Okay… this guy actually cares without showing off”",
                         badgeText: "Manu's Care Unlocked",
                         reactionTitle: "Ofcourse! enni sarlu cheppali bey nuvvante caring ani.. Aa navvu chudu, kalmasham lekunda..",
@@ -561,6 +836,7 @@
                     },
                     {
                         emoji: "😂",
+                        fx: "bear_laugh",
                         label: "“Asala akkada evadaina padukuntada ?”",
                         badgeText: "Manu's floor duty = Gumma's comfort!",
                         reactionTitle: "Nannu nammi vachinapudu, mee comfort ki ibbandhi endhuku untadhi..",
@@ -578,14 +854,16 @@
                 prompt: "Look at those two smiles—what stands out most to you?",
                 choices: [
                     {
-                        emoji: "",
+                        emoji: "✨",
+                        fx: "balloons",
                         label: "How effortless and happy we already looked",
                         badgeText: "Manu & Ammulu — Frame #1 magic! ✨",
                         reactionTitle: "Zero awkwardness from day one.",
                         reactionText: "Two years later, I still love looking back at where it all started."
                     },
                     {
-                        emoji: "",
+                        emoji: "👕",
+                        fx: "sparkles",
                         label: "That blue plaid shirt making a comeback later!",
                         badgeText: "Ammulu's sharp detective eyes! 👀",
                         reactionTitle: "Same shirt malli epudu vesukunnano cheppali ra detective!",
@@ -604,6 +882,7 @@
                 choices: [
                     {
                         emoji: "⚡",
+                        fx: "bear_cheer",
                         label: "Thunder Buddies ki New Addition ga avvadam ?",
                         badgeText: "Tirumala core memory! ⚡",
                         reactionTitle: "Luggage theesukuni entha hadavidi ga walkway ekkesavu ra.. Pourusham aa",
@@ -611,6 +890,7 @@
                     },
                     {
                         emoji: "🙏",
+                        fx: "hearts",
                         label: "Konda Ekki Swamy varini Darsanam Chesukovadam ?",
                         badgeText: "Blessed beginning for Manuluu",
                         reactionTitle: "The best beginning we could ask for.",
@@ -629,6 +909,7 @@
                 choices: [
                     {
                         emoji: "😄",
+                        fx: "bear_laugh",
                         label: "Unfiltered, zero-worry happiness",
                         badgeText: "Gummas gurram navvu = Manu's ragebait! 😄",
                         reactionTitle: "Kaastha Navvu ra epudaina Godava Cool Down ayinapudu.. Chudandi entha happy ga unnaro navvithe... Bulli Gua",
@@ -636,6 +917,7 @@
                     },
                     {
                         emoji: "🌬️",
+                        fx: "balloons",
                         label: "Chaotic hilltop wind + peak smiles",
                         badgeText: "Pakka 10/10 candid vibes! 🌬️",
                         reactionTitle: "Ilanti Candid ni Recreate Cheyadam kuda Kastame",
@@ -654,6 +936,7 @@
                 choices: [
                     {
                         emoji: "💙",
+                        fx: "hearts",
                         label: "A quiet promise before distance began",
                         badgeText: "Our first anchor frame! 💙",
                         reactionTitle: "Even my chat wallpaper agrees!",
@@ -661,6 +944,7 @@
                     },
                     {
                         emoji: "🌅",
+                        fx: "bear_hug",
                         label: "Calmness—no matter how busy life gets",
                         badgeText: "Ammulu = Manu's favorite safe place! 🌅",
                         reactionTitle: "My favorite safe place.",
@@ -679,6 +963,7 @@
                 choices: [
                     {
                         emoji: "🥰",
+                        fx: "balloons",
                         label: "Worth varmaaa worthuuu—10/10 would repeat",
                         badgeText: "Manu & Ammulu — 10/10 first date! 🥰",
                         reactionTitle: "Ilanti Dates Enni Plan Cheyyadaniki Ayina memu Samsiddhamehh... Hihihhahah",
@@ -686,6 +971,7 @@
                     },
                     {
                         emoji: "🍽️",
+                        fx: "bear_cheer",
                         label: "Great company + good food = unbeatable",
                         badgeText: "Official rule locked for Chapter 26! 🍽️",
                         reactionTitle: "And we’re never skipping good meals!",
@@ -704,6 +990,7 @@
                 choices: [
                     {
                         emoji: "🎓",
+                        fx: "balloons",
                         label: "Every damn thing Paid off",
                         badgeText: "Manu is endlessly proud of Ammulu! 🎓",
                         reactionTitle: "You earned every bit of it.",
@@ -711,6 +998,7 @@
                     },
                     {
                         emoji: "🤝",
+                        fx: "bear_hug",
                         label: "Even better getting to celebrate it together",
                         badgeText: "Manu & Ammulu — cheering together always! 🤝",
                         reactionTitle: "Always in your corner.",
@@ -729,6 +1017,7 @@
                 choices: [
                     {
                         emoji: "☀️",
+                        fx: "sparkles",
                         label: "Turning any ordinary afternoon into a memory",
                         badgeText: "Manu & Ammulu — golden hour magic! ☀️",
                         reactionTitle: "Every single time.",
@@ -736,6 +1025,7 @@
                     },
                     {
                         emoji: "💬",
+                        fx: "hearts",
                         label: "Talking for hours without ever running out of things to say",
                         badgeText: "Non-stop Manu & Ammulu banter! 💬",
                         reactionTitle: "My favorite conversation partner.",
@@ -755,6 +1045,7 @@
                 choices: [
                     {
                         emoji: "🤍",
+                        fx: "bear_hug",
                         label: "“Anger will never again touch my words or gifts”",
                         badgeText: "Manu's promise to Ammulu — sealed with respect 🤍",
                         reactionTitle: "I respect your dignity and self-respect deeply.",
@@ -762,6 +1053,7 @@
                     },
                     {
                         emoji: "🌱",
+                        fx: "hearts",
                         label: "“When things get heated, we pause and talk calmly”",
                         badgeText: "Manu & Ammulu — growing stronger together 🌱",
                         reactionTitle: "We grow better together—not apart.",
@@ -780,6 +1072,7 @@
                 choices: [
                     {
                         emoji: "🏛️",
+                        fx: "balloons",
                         label: "Golden sunsets, ancient ruins & weekend trips",
                         badgeText: "Hampi Polaroids loading for Manu & Ammulu! 📸",
                         reactionTitle: "Pack your bags—Hampi is calling!",
@@ -787,6 +1080,7 @@
                     },
                     {
                         emoji: "🍰",
+                        fx: "bear_cheer",
                         label: "Everyday coffee dates & silly candid faces",
                         badgeText: "Manu & Ammulu's silly album in progress! 🍰",
                         reactionTitle: "The little everyday moments are the best ones.",
@@ -805,6 +1099,7 @@
                 choices: [
                     {
                         emoji: "🤿",
+                        fx: "hearts",
                         label: "Even underwater, we’ve always got each other’s back",
                         badgeText: "Manu & Ammulu — dive buddies for life! 🤿",
                         reactionTitle: "Best dive buddy for life.",
@@ -812,6 +1107,7 @@
                     },
                     {
                         emoji: "✌️",
+                        fx: "sparkles",
                         label: "We will always find a way to pose for the camera!",
                         badgeText: "10/10 underwater peace sign execution! ✌️",
                         reactionTitle: "Priority #1: peace sign underwater.",
@@ -830,6 +1126,7 @@
                 choices: [
                     {
                         emoji: "😂",
+                        fx: "bear_laugh",
                         label: "“Never miss a good camera angle, even on CCTV!”",
                         badgeText: "Ammulu = Certified Camera 01 Superstar! 😂",
                         reactionTitle: "Only you could turn security footage into a cute photo!",
@@ -837,6 +1134,7 @@
                     },
                     {
                         emoji: "🎒",
+                        fx: "balloons",
                         label: "“Supervising while you handled the luggage”",
                         badgeText: "Manu carries bags, Ammulu brings smiles! 🎒",
                         reactionTitle: "Best supervisor on the trip.",
@@ -855,6 +1153,7 @@
                 choices: [
                     {
                         emoji: "🕌",
+                        fx: "hearts",
                         label: "Same warmth, deeper understanding",
                         badgeText: "2024 to 2026 — Manu & Ammulu full circle! 🕌",
                         reactionTitle: "From college classmates to real partners.",
@@ -862,6 +1161,7 @@
                     },
                     {
                         emoji: "💪",
+                        fx: "bear_cheer",
                         label: "Standing side-by-side through every phase",
                         badgeText: "Always arm-in-arm — Manu & Ammulu! 💪",
                         reactionTitle: "Always arm-in-arm.",
@@ -880,6 +1180,7 @@
                 choices: [
                     {
                         emoji: "😈",
+                        fx: "balloons",
                         label: "“The ghost never stood a chance against me”",
                         badgeText: "Fearless Ammulu 1 — Haunted Ghost 0! 😈",
                         reactionTitle: "Certified fearless—and endlessly adorable.",
@@ -887,6 +1188,7 @@
                     },
                     {
                         emoji: "🤣",
+                        fx: "bear_laugh",
                         label: "“Look at you laughing harder than me!”",
                         badgeText: "Manu & Ammulu — non-stop laughs! 🤣",
                         reactionTitle: "Caught on video!",
@@ -903,6 +1205,7 @@
                 choices: [
                     {
                         emoji: "🤝",
+                        fx: "bear_hug",
                         label: "Whenever stress or distance hits, we talk calmly instead of pulling away",
                         badgeText: "Manu & Ammulu — always on the same team! 🤝",
                         reactionTitle: "Locked in—always on the same team.",
@@ -910,6 +1213,7 @@
                     },
                     {
                         emoji: "💛",
+                        fx: "balloons",
                         label: "We protect each other’s peace, health, and happiness first",
                         badgeText: "Manu & Ammulu's #1 rule for Chapter 26! 💛",
                         reactionTitle: "My #1 priority for your 26th year.",
@@ -940,7 +1244,6 @@
                 if (raw) parsed = JSON.parse(raw);
             } catch (e) {}
 
-            // Backup check from URL hash (#s=4) in case an in-app browser resets storage
             const hashMatch = window.location.hash.match(/s=(\d+)/);
             const hashIdx = hashMatch ? parseInt(hashMatch[1], 10) : 0;
 
@@ -1106,7 +1409,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // Updates only the 4 dots & error line without re-rendering the screen (zero blink!)
         function updatePasscodeUI() {
             const dotsWrap = document.getElementById("passcode-dots");
             const msgEl = document.getElementById("passcode-msg");
@@ -1127,7 +1429,7 @@
 
             if (state.passcodeError) {
                 dotsWrap.classList.remove("animate-shake");
-                void dotsWrap.offsetWidth; // trigger shake cleanly on dots only
+                void dotsWrap.offsetWidth;
                 dotsWrap.classList.add("animate-shake");
                 msgEl.className = "min-h-[20px] text-xs font-semibold text-roseAccent";
                 msgEl.textContent = "Oops! Wrong code — Hint: Your birthday date + My birthday date 😉";
@@ -1146,13 +1448,12 @@
 
             if (state.passcodeInput.length === 4) {
                 if (state.passcodeInput === "1129") {
-                    // Save immediately before transition so even an instant refresh keeps it unlocked
                     state.unlocked = true;
                     state.screenIndex = 1;
                     state.maxReachedIndex = Math.max(state.maxReachedIndex, 1);
                     persistState();
 
-                    fireConfetti("burst");
+                    triggerChoiceCelebration("balloons");
                     sendLivePing("🔐 Vasavi just unlocked the 1129 birthday vault!");
                     setTimeout(() => {
                         render();
@@ -1188,10 +1489,14 @@
 
         function selectChoice(idx) {
             const screen = SCREENS[state.screenIndex];
+            const choice = screen.choices[idx];
             state.choicesByScreen[state.screenIndex] = idx;
             persistState();
-            fireConfetti("burst");
-            sendLivePing(`${screen.shortName}: Vasavi picked "${screen.choices[idx].label}"`);
+
+            // Trigger dynamic celebration matching the choice's emotion!
+            triggerChoiceCelebration(choice.fx || "balloons", choice.badgeText);
+
+            sendLivePing(`${screen.shortName}: Vasavi picked "${choice.label}"`);
             render();
 
             setTimeout(() => {
@@ -1223,6 +1528,7 @@
             state.candleBlown = true;
             persistState();
             fireConfetti("finale");
+            triggerChoiceCelebration("balloons");
             sendLivePing("🎂 Vasavi just blew out her 26th birthday candle!");
             render();
         }
@@ -1474,7 +1780,7 @@
               } flex items-center justify-between gap-3 cursor-pointer"
             >
               <div class="flex items-center gap-3">
-                <span class="text-xl shrink-0">${choice.emoji}</span>
+                ${choice.emoji ? `<span class="text-xl shrink-0">${choice.emoji}</span>` : ""}
                 <span class="text-[13.5px] font-medium text-ink leading-snug">${choice.label}</span>
               </div>
               <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center ${
@@ -1492,7 +1798,7 @@
           <div id="unlocked-reflection" class="mt-4 animate-stage rounded-2xl bg-goldSoft/80 border border-gold/45 p-4">
             ${getBubuDuduScene(reactionMood, selectedChoice.badgeText)}
             <p class="font-serif text-[16px] font-bold text-ink leading-snug">${selectedChoice.reactionTitle}</p>
-            <p class="mt-1 text-[13px] text-ink/85 leading-relaxed">${selectedChoice.reactionText}</p>
+            ${selectedChoice.reactionText ? `<p class="mt-1 text-[13px] text-ink/85 leading-relaxed">${selectedChoice.reactionText}</p>` : ""}
             <button
               onclick="goNext()"
               class="tap-cta mt-4 w-full py-3.5 px-5 rounded-2xl bg-ink text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer flex items-center justify-center gap-2"
