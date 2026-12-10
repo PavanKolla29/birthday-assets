@@ -100,8 +100,8 @@
         }
 
         @keyframes polaroidFloat {
-            0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-            50% { transform: translateY(-3px) rotate(0.8deg); }
+            0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+            50% { transform: translateY(-2.5px) rotate(0.6deg); }
         }
 
         @keyframes flameDance {
@@ -143,6 +143,15 @@
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .timer-urgent {
+            animation: timerPulse 0.65s ease-in-out infinite;
+        }
+
         .heart-bloom {
             opacity: 0;
             transform-box: fill-box;
@@ -161,6 +170,14 @@
         .bd-bonk { animation: bdBonk 0.75s ease-in-out infinite; transform-origin: 85% 85%; }
         .bd-heart-1 { animation: heartFloat 1.9s ease-out infinite; }
         .bd-heart-2 { animation: heartFloat 1.9s ease-out 0.8s infinite; }
+
+        .scratch-canvas {
+            touch-action: none;
+            cursor: grab;
+        }
+        .scratch-canvas:active {
+            cursor: grabbing;
+        }
 
         .tap-option {
             min-height: 54px;
@@ -684,7 +701,7 @@
 
         /**
          * =========================================================================
-         * CHRONOLOGICAL 26-FRAME STORY + 3-GIFT SURPRISE PICKER + FINALE
+         * CRYPTIC HARD-MODE RIDDLES + 3-GIFT SURPRISE PICKER + FINALE
          * =========================================================================
          */
         const SCREENS = [
@@ -700,9 +717,9 @@
                 type: "teaser",
                 shortName: "Rules",
                 fileTag: "BLINDFOLD_RULES.TXT",
-                eyebrow: "How This Works • Eyes Closed!",
+                eyebrow: "30s Rapid-Fire + Scratch Reveal",
                 title: "Oyy Mudhu Gumma, Close Your Eyes First! 🙈",
-                subtitle: "From your very 1st birthday candle all the way to today—26 frames in chronological order! Manu reads each clue while your eyes stay closed. Guess right for a treat, or guess wrong for a cute couple dare!"
+                subtitle: "No dates, no place names! Manu reads each riddle and starts a 30-second countdown—ask rapid Yes/No questions to guess the memory before 0:00, then scratch off the gold foil with your thumb to uncover the photo!"
             },
 
             // --- ACT I: CHILDHOOD THROWBACKS ---
@@ -712,16 +729,17 @@
                 fileTag: "FRAME_01_2001.JPG",
                 chapterNum: "Act I • Frame 01 of 26",
                 mediaKey: "ch01",
-                blindfoldPrompt: "🙈 Close Ammulu's eyes! Read this clue aloud:",
-                clueText: "“Let's rewind 25 years before Hampi! A tiny baby girl holding a cake knife between Amma and Nanna with one single candle…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“One tiny flame, a silver knife in a chubby little hand, and two proud faces leaning over a patterned tablecloth… Who is this, and how old was she?”",
+                extraHint: "It happened 25 years ago today—your very first birthday!",
                 revealTitle: "Where It All Began: Baby Ammulu's 1st Birthday 🎂",
                 story: "Twenty-five years before today—looking at this old album print makes me wish I could go back in time just to pull those chubby cheeks!",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“My 1st Birthday Photo with Amma & Nanna”)",
-                        badgeText: "Baby Ammulu unlocked! 🥹🎂",
+                        label: "She Nailed It! (“My 1st Birthday Photo”)",
+                        badgeText: "Sharp memory unlocked! 🥹🎂",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu owes you a sweet forehead blessing + extra birthday cake today!",
                         reactionText: "From Candle #1 to Candle #26—thank you for being born, Mudhu Gumma!"
@@ -729,8 +747,8 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
-                        badgeText: "Surprised you with an old album gem! 📸",
+                        label: "Stumped Her! (Wrong / Time Up)",
+                        badgeText: "Got you on Frame 01! 📸",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Show Manu your cutest '1-year-old serious cake-cutting face' from this photo right now!",
                         reactionText: "Look how focused you were on cutting that cake!"
@@ -743,15 +761,16 @@
                 fileTag: "FRAME_02_ATTITUDE.JPG",
                 chapterNum: "Act I • Frame 02 of 26",
                 mediaKey: "ch02",
-                blindfoldPrompt: "🙈 Keep eyes closed! Read this clue:",
-                clueText: "“Pink frock, striped crochet cap, eating a biscuit casually while giving maximum side-eye attitude to the camera…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Striped wool on her head, magenta dress, something crunchy in her right hand, and the exact same ‘don’t test me’ side-eye you still give Manu today…”",
+                extraHint: "Childhood living-room photo with a porcelain doll on the shelf behind you.",
                 revealTitle: "CEO of Attitude Since Childhood 😎",
                 story: "Some things never change—that exact same 'don't mess with me' look still comes out whenever I tease you!",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Childhood Pink Frock & Cap Photo”)",
+                        label: "She Nailed It! (“Childhood Biscuit & Cap Photo”)",
                         badgeText: "Same attitude, 26 years later! 😎",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to bring you your favorite snack/biscuit/coffee without complaining!",
@@ -760,7 +779,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Caught in 4K! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Give Manu that exact side-eye look right now while holding his hand!",
@@ -774,15 +793,16 @@
                 fileTag: "FRAME_03_SIBLINGS.JPG",
                 chapterNum: "Act I • Frame 03 of 26",
                 mediaKey: "ch03",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Standing outdoors in a tiny brown-and-gold pattu langa with a bright red flower clip in your hair, posing like the elder boss…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Dark brown with a gold border, a bright red clip above your forehead, standing next to someone in a tiny white frock in front of garden bushes…”",
+                extraHint: "Childhood outdoor photo with your younger sibling!",
                 revealTitle: "Tiny Pattu Langa & Sibling Duty 🌸",
                 story: "Look at that hand pose and the red flower clip—already the cutest little guardian in the family.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Childhood Siblings Photo”)",
+                        label: "She Nailed It! (“Childhood Siblings Photo”)",
                         badgeText: "Cuteness overload unlocked! 🌸",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to tuck a flower or hair clip behind your ear today!",
@@ -791,7 +811,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Throwback surprise! ✨",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Recreate that exact left-hand raised pose right now for a quick photo!",
@@ -807,15 +827,16 @@
                 fileTag: "FRAME_04_KODIPILLA.JPG",
                 chapterNum: "Act II • Frame 04 of 26",
                 mediaKey: "ch04",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Fast-forward to grown-up Ammulu: white floral dress, pearl bracelet, laughing your heart out while a tiny yellow baby chick sits right on top of your head…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“One hand hovering protectively above your own hair, pearl bangles on your wrist, laughing uncontrollably because of a tiny yellow passenger…”",
+                extraHint: "A baby chick was sitting right on top of your head!",
                 revealTitle: "Kodipilla Queen 🐥😂",
                 story: "Before I ever met you, you were already the kind of person who beams with pure joy over a tiny chick sitting on your hair!",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Baby Chick on My Head Photo”)",
+                        label: "She Nailed It! (“Kodipilla on My Head Photo”)",
                         badgeText: "Pure unfiltered joy! 🐥💛",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "You get to pick any cute spot or café stop next in Hampi!",
@@ -824,7 +845,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Kodipilla surprise! 🐥",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Gently pat Manu's head like you're protecting that tiny chick!",
@@ -838,15 +859,16 @@
                 fileTag: "FRAME_05_TWIRL.JPG",
                 chapterNum: "Act II • Frame 05 of 26",
                 mediaKey: "ch05",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Same white floral dress, twirling beside a wooden staircase with one hand shyly covering your face like a movie heroine…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Flowing white fabric with painted flowers, carved wooden railings behind you, and one forearm raised to hide a shy smile mid-spin…”",
+                extraHint: "Taken on the same day as the Kodipilla photo—twirling near the staircase!",
                 revealTitle: "Showstopper Twirl ✨",
                 story: "Candid twirl, flowing floral dress, and that shy smile—straight out of a Telugu movie entry right before our paths finally crossed.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Staircase Floral Dress Twirl”)",
+                        label: "She Nailed It! (“Staircase Floral Dress Twirl”)",
                         badgeText: "Heroine entry unlocked! ✨",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to take 3 slow-motion twirl photos/videos of you in Hampi!",
@@ -855,7 +877,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Caught mid-twirl! 💃",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Do a quick 360-degree twirl right now while Manu claps!",
@@ -864,22 +886,23 @@
                 ]
             },
 
-            // --- ACT III: WHERE OUR STORY BEGAN (NOV – DEC 2024) ---
+            // --- ACT III: WHERE OUR STORY BEGAN ---
             {
                 type: "memory_game",
                 shortName: "06 • Goofy Selfie",
                 fileTag: "FRAME_06_NOV10.PNG",
                 chapterNum: "Act III • Frame 06 of 26",
                 mediaKey: "ch06",
-                blindfoldPrompt: "🙈 November 2024 begins! Close eyes & listen:",
-                clueText: "“November 10, 2024—red tee, bottu on your forehead, peace sign across one eye, and sticking your tongue out right at the camera…”",
-                revealTitle: "Full Goofball Mode: Nov 10, 2024 😜✌️",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Extreme close-up, crimson top, a tiny teardrop bottu, two fingers framing one eye sideways, and zero dignity left for the camera…”",
+                extraHint: "A goofy tongue-out selfie you took 4 days before our first trip together!",
+                revealTitle: "Full Goofball Mode 😜✌️",
                 story: "Four days before our spontaneous Tirumala trip—this unfiltered goofy energy is what got me hooked from the start.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Red Tee Tongue-Out Peace Selfie”)",
+                        label: "She Nailed It! (“Red Tee Tongue-Out Peace Selfie”)",
                         badgeText: "Certified Goofball Ammulu! 😜",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to make a goofy face selfie with you right now!",
@@ -888,8 +911,8 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
-                        badgeText: "Busted by the Nov 2024 archive! 😂",
+                        label: "Stumped Her! (Wrong / Time Up)",
+                        badgeText: "Busted by the 2024 archive! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Recreate that exact peace-sign-over-eye pose right now!",
                         reactionText: "Still the cutest expression ever!"
@@ -902,15 +925,16 @@
                 fileTag: "FRAME_07_TIRUMALA.JPG",
                 chapterNum: "Act III • Frame 07 of 26",
                 mediaKey: "ch07",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“November 14, 2024—anaganaga CCPD, spontaneous trip to Tirumala, thamariki ticket ledhu, and someone happily gave up his berth to sleep on the train floor…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“One ticket short, an unplanned midnight journey, and someone voluntarily trading a cushioned seat for dusty metal below…”",
+                extraHint: "Sleeping on the sleeper-coach floor on the way to Tirumala!",
                 revealTitle: "The Train Berth 🚆",
-                story: "Giving up my berth and sleeping down on the floor felt like the simplest thing I could do at that point in time—little did I know that was the night you fell for me.",
+                story: "Anaganaga CCPD, anukokunda spontaneous trip to Tirumala, thamariki emo ticket ledhu—giving up my berth and sleeping down on the floor felt like the simplest thing I could do at that point in time, little did I know that was the night you fell for me.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Tirumala Train Floor Duty”)",
+                        label: "She Nailed It! (“Train Floor Duty”)",
                         badgeText: "Manu's Care Unlocked 🥹",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu owes you a forehead kiss + an extra pastry/chocolate whenever you ask today!",
@@ -919,7 +943,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Manu's floor duty = Gumma's comfort! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Hold Manu's hand with both hands for the next 2 minutes while we go to Frame 08!",
@@ -933,15 +957,16 @@
                 fileTag: "FRAME_08_FIRSTPIC.JPG",
                 chapterNum: "Act III • Frame 08 of 26",
                 mediaKey: "ch08",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“November 16, 2024—right after Tirumala darshan, standing by rushing water in a blue plaid shirt, asking shyly: ‘Madam Garu.. Oka Photo Dhigocha…’”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Five shy words that started our entire camera roll, white mist crashing down rocks behind us, and a blue checked shirt that would return two years later…”",
+                extraHint: "“Madam Garu.. Oka Photo Dhigocha…” at Tirumala waterfall!",
                 revealTitle: "Oka Photo Dhigocha... Our Very First Photo Together",
                 story: "Simple ga adga - Oka Photo Dhigocha ani... Endhukante eh ammay tho dhigale kabatti..",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Tirumala Waterfall Frame #1”)",
+                        label: "She Nailed It! (“Our Very First Photo at the Waterfall”)",
                         badgeText: "Manu & Ammulu — Frame #1 magic! ✨",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Recreate that exact standing pose right now for a brand-new 2026 Polaroid!",
@@ -950,11 +975,11 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Ammulu's detective eyes needed! 👀",
                         taskTitle: "🎯 Couple Task Between Us:",
-                        taskText: "Tell Manu 1 thing you noticed about him on that very first Tirumala trip!",
-                        reactionText: "Spoiler alert: that same blue plaid shirt makes a comeback in 2026."
+                        taskText: "Tell Manu 1 thing you noticed about him on that very first trip!",
+                        reactionText: "Spoiler alert: that same blue plaid shirt makes a comeback later in this game."
                     }
                 ]
             },
@@ -964,15 +989,16 @@
                 fileTag: "FRAME_09_SQUAD.JPG",
                 chapterNum: "Act III • Frame 09 of 26",
                 mediaKey: "ch09",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Same Tirumala trip—standing in front of the temple with the full squad, our Thunder Buddies right beside our Wonder Woman!”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Four boys, one girl, traditional clothes, and a giant golden-lit gopuram towering behind us after a steep climb…”",
+                extraHint: "Thunder Buddies squad with our Wonder Woman in front of Tirumala temple!",
                 revealTitle: "Thunder Buddies with Wonder Woman ⚡",
                 story: "Thunder Buddies squad right beside our Wonder Woman.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Thunder Buddies Temple Group Photo”)",
+                        label: "She Nailed It! (“Thunder Buddies Temple Group Photo”)",
                         badgeText: "Tirumala core memory! ⚡",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "You get to pick our very next song/playlist on the scooty ride!",
@@ -981,7 +1007,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Blessed beginning for Manuluu 🙏",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Give Manu a proper high-five + pinky promise for our next trip together!",
@@ -995,15 +1021,16 @@
                 fileTag: "FRAME_10_DEC01.JPG",
                 chapterNum: "Act III • Frame 10 of 26",
                 mediaKey: "ch10",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 1, 2024—high-angle wide selfie inside a small booth with a blue-and-purple glass door, both of us holding our phones and looking straight up…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Bird’s-eye ceiling angle, a metal keypad at the bottom corner, two phones in hand, and two bicycles parked outside a purple-framed glass door…”",
+                extraHint: "High-angle 0.5x wide selfie inside an ATM booth!",
                 revealTitle: "ATM Lobby High-Angle Classic 🏧📸",
                 story: "Even a random stop at an ATM turned into a memory we still keep in our gallery.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Dec 1 ATM Booth Wide Selfie”)",
+                        label: "She Nailed It! (“ATM Booth High-Angle Selfie”)",
                         badgeText: "Random errands = best memories! 📸",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Take a 0.5x wide-angle selfie together right now!",
@@ -1012,7 +1039,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Caught in the ATM booth! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Show Manu the very first photo of him saved in your phone gallery!",
@@ -1026,15 +1053,16 @@
                 fileTag: "FRAME_11_DEC06.JPG",
                 chapterNum: "Act III • Frame 11 of 26",
                 mediaKey: "ch11",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 6, 2024—windblown hair on the boulders, giant gurram navvu, and a signature dance step!”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Grey granite boulders, messy hair in the breeze, a ‘gurram navvu’ caught mid-laugh, and a legendary dance pose…”",
+                extraHint: "“Dance Step Nerchukunna Vela - Dudumm” on the campus rocks!",
                 revealTitle: "Carefree on the Rocks",
-                story: "December 6, 2024—Giggles everywhere and one of our all-time favorite photos together before college days began winding down.",
+                story: "Giggles everywhere and one of our all-time favorite photos together before college days began winding down.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Dec 6 Hilltop Rocks Candid”)",
+                        label: "She Nailed It! (“Hilltop Rocks Candid”)",
                         badgeText: "Gummas gurram navvu = Manu's ragebait! 😄",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to do his funniest dance move right in front of you for 5 seconds!",
@@ -1043,7 +1071,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Pakka 10/10 candid vibes! 🌬️",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Show Manu your biggest unfiltered smile right now—no hiding your face!",
@@ -1057,15 +1085,16 @@
                 fileTag: "FRAME_12_ANCHOR.JPG",
                 chapterNum: "Act III • Frame 12 of 26",
                 mediaKey: "ch12",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 8, 2024—one day before I left campus, three days before your birthday, sitting peacefully by the water…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Twenty-four hours before I packed my bags to leave campus forever, sitting beside calm water while everything in our lives was about to change…”",
+                extraHint: "Our all-time favorite lakeside photo—3 days before your birthday in 2024!",
                 revealTitle: "Lakeside Moment Before Real Life Started 💙",
-                story: "December 8, 2024—our all-time favorite photo. The very next day, December 9, I left campus, and on December 11—your birthday—I joined my job. Everything changed overnight, yet this frame stayed my anchor.",
+                story: "Our all-time favorite photo. The very next day I left campus, and on your birthday I joined my job. Everything changed overnight, yet this frame stayed my anchor.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Our Dec 8 Lakeside Chat Wallpaper”)",
+                        label: "She Nailed It! (“Our Lakeside Anchor Frame”)",
                         badgeText: "Our #1 anchor frame! 💙",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Lean your head on Manu's shoulder for 30 peaceful seconds right now!",
@@ -1074,7 +1103,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Ammulu = Manu's safe place 🌅",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Give Manu a warm 10-second hug—because this photo is literally our anchor!",
@@ -1083,22 +1112,23 @@
                 ]
             },
 
-            // --- ACT IV: 2025 — FIRST DATE, CONVOCATION & ADVENTURES ---
+            // --- ACT IV: DATES, CONVOCATION & ADVENTURES ---
             {
                 type: "memory_game",
                 shortName: "13 • Sunny Breeze",
                 fileTag: "FRAME_13_FEB23.JPG",
                 chapterNum: "Act IV • Frame 13 of 26",
                 mediaKey: "ch13",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“February 23, 2025—clear blue sky behind us, morning sun on our faces, your hair blowing right across my shoulder in a black top…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“A tiny pearl pendant on a gold chain, black t-shirt, one stray strand of hair blowing right across your smile under a cloudless morning sky…”",
+                extraHint: "Early morning sunny selfie together in early 2025!",
                 revealTitle: "Golden Morning Breeze ☀️",
                 story: "Early morning sunlight, zero crowds, and that radiant smile that makes every early wake-up worth it.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Feb 2025 Sunny Morning Selfie”)",
+                        label: "She Nailed It! (“Sunny Morning Breeze Selfie”)",
                         badgeText: "Sunshine & smiles! ☀️",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Quick forehead kiss from Manu right now!",
@@ -1107,7 +1137,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Windblown perfection! 🌬️",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Tell Manu your favorite thing about morning sunrises together!",
@@ -1121,15 +1151,16 @@
                 fileTag: "FRAME_14_DATE01.JPG",
                 chapterNum: "Act IV • Frame 14 of 26",
                 mediaKey: "ch14",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“April 13, 2025—no college crowd, full ga biryanis, and walking all across Warangal without noticing time…”",
-                revealTitle: "April 13, 2025: Our First Official Date - Biryanis & More",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Zero college crowd, endless plates of biryani, and walking so many kilometers across town that we completely lost track of the clock…”",
+                extraHint: "Our official first date — #WarangalWalkathon!",
+                revealTitle: "Our First Official Date - Biryanis & More ✨",
                 story: "Eh Gola Ledhu, Full ga thinnam... Ela Nadichamo Thelidhu, Time Thelikunda Warangal antha Nadichamu, #WarangalWalkathon - Our Very first Date.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“#WarangalWalkathon First Date”)",
+                        label: "She Nailed It! (“#WarangalWalkathon First Date”)",
                         badgeText: "Manu & Ammulu — 10/10 first date! 🥰",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Next meal/cafe stop in Hampi is 100% Ammulu's menu choice!",
@@ -1138,7 +1169,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Official rule locked for Chapter 26! 🍽️",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Rate Manu as a date partner out of 10—and explain why!",
@@ -1152,15 +1183,16 @@
                 fileTag: "FRAME_15_NITW.JPG",
                 chapterNum: "Act IV • Frame 15 of 26",
                 mediaKey: "ch15",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Wearing that NIT Warangal stole, holding your degree folder—one of my proudest days watching you shine…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“A cream-and-gold ceremonial stole over your shoulders, a hard-earned folder in your hands, and someone bursting with pride beside you…”",
+                extraHint: "Your NIT Warangal Convocation day!",
                 revealTitle: "Golduuu: NITW Convocation 🎓",
                 story: "Hard Work PAYS off, Just a matter of time anthe. I know I messed your mood on your special day—sorry!",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“NITW Convocation Day”)",
+                        label: "She Nailed It! (“NITW Convocation Day”)",
                         badgeText: "Manu is endlessly proud of Ammulu! 🎓",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu gives you a proud salute + kisses your hand!",
@@ -1169,7 +1201,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Always cheering the loudest for you 🤝",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Say out loud: 'I am proud of myself!'—and let Manu cheer for you!",
@@ -1183,15 +1215,16 @@
                 fileTag: "FRAME_16_HILLTOP.JPG",
                 chapterNum: "Act IV • Frame 16 of 26",
                 mediaKey: "ch16",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Golden-hour sunlight, clear skies, zero notifications, and just the two of us alone on a hill…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Warm late-afternoon sun, zero phone notifications, open sky all around, and not a single other soul on that hilltop…”",
+                extraHint: "Golden hour hilltop moment—just the two of us!",
                 revealTitle: "Only Us on the Hill ☀️",
                 story: "Golden-hour sunlight, clear skies, and just the two of us—no schedules, no notifications, just genuine smiles and kisses.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Golden Hour Hilltop”)",
+                        label: "She Nailed It! (“Golden Hour Hilltop”)",
                         badgeText: "Manu & Ammulu — golden hour magic! ☀️",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Quick cheek kiss right now before we flip to Frame 17!",
@@ -1200,7 +1233,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Non-stop Manu & Ammulu banter! 💬",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Look into Manu's eyes for 10 seconds without laughing!",
@@ -1215,9 +1248,10 @@
                 chapterNum: "Act IV • Frame 17 of 26",
                 isLesson: true,
                 mediaKey: "ch17",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 11, 2025—your 25th birthday smile opening a little instant camera, and a promise I carry with deep respect…”",
-                revealTitle: "Dec 11, 2025: Your Smile — And A Lesson I Own 🤍",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“A brand-new pastel gift in your hands on your last birthday, a smile that lit up the whole room, and a promise I still carry with deep respect…”",
+                extraHint: "Unwrapping your Instax camera on your 25th birthday!",
+                revealTitle: "Your Smile — And A Lesson I Own 🤍",
                 story: "Seeing your face light up when you opened that Instax camera on your birthday last year is a memory I treasure. Later, during a heated argument, I behaved wildly and asked you to send the money for it—and you stood your ground, sent it, and refused to take it back even after I apologized. The wound healed, though I know a scar remained.",
                 choices: [
                     {
@@ -1246,15 +1280,16 @@
                 fileTag: "FRAME_18_POLAROID.JPG",
                 chapterNum: "Act IV • Frame 18 of 26",
                 mediaKey: "ch18",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Same 25th birthday afternoon—out in the park watching our very first instant film frame slowly appear right in our hands…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Green grass underneath, watching a tiny white square slowly turn from blank grey into our faces right between our fingers…”",
+                extraHint: "Developing our very first Polaroid print in the park!",
                 revealTitle: "Our Very First Polaroid 📸",
                 story: "Out in the park watching our very first instant frame develop right in our hands—tiny, tangible proof of how happy we are together.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“First Park Polaroid”)",
+                        label: "She Nailed It! (“First Park Polaroid”)",
                         badgeText: "Hampi Polaroids loading for Manu & Ammulu! 📸",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Click a silly selfie together right now on your phone!",
@@ -1263,7 +1298,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Manu & Ammulu's silly album in progress! 🍰",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Make your funniest Polaroid face right now while Manu clicks a photo!",
@@ -1277,15 +1312,16 @@
                 fileTag: "FRAME_19_DEC12.JPG",
                 chapterNum: "Act IV • Frame 19 of 26",
                 mediaKey: "ch19",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 12, 2025 at 12:52 AM—right after your 25th birthday, taking a mirror selfie in a train compartment wearing your black ‘Best Friends’ dogs & cats t-shirt…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Past midnight right after your birthday, a black t-shirt covered in cartoon dogs and cats, and my Pixel held up to a small compartment mirror…”",
+                extraHint: "12:52 AM train mirror selfie wearing your ‘Best Friends’ tee!",
                 revealTitle: "Midnight Train Mirror Selfie 🚆🐾",
                 story: "Ending your 25th birthday celebrations on a night train—tired eyes, giant smiles, and my arm wrapped right around you.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“12:52 AM Train Mirror Selfie”)",
+                        label: "She Nailed It! (“Midnight Train Mirror Selfie”)",
                         badgeText: "Best travel partner for life! 🚆💕",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu wraps his arm around you for a cozy mirror/selfie shot right now!",
@@ -1294,8 +1330,8 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
-                        badgeText: "Caught at 12:52 AM! 😂",
+                        label: "Stumped Her! (Wrong / Time Up)",
+                        badgeText: "Caught past midnight! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Tell Manu what your favorite train journey with him has been so far!",
                         reactionText: "Look how happy we were even past midnight!"
@@ -1308,15 +1344,16 @@
                 fileTag: "FRAME_20_CCTV.JPG",
                 chapterNum: "Act IV • Frame 20 of 26",
                 mediaKey: "ch20",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“December 14, 2025—while Manu was busy at the counter with all the bags, somebody spotted a security monitor and posed like a celebrity…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“While Manu was busy at the counter dealing with all the luggage, someone spotted a ceiling security screen and struck a celebrity pose…”",
+                extraHint: "Caught red-handed posing on Camera 01 CCTV!",
                 revealTitle: "Caught Red-Handed on Camera 01 😂",
-                story: "December 14, 2025—while I was busy sorting things out at the counter with all our bags, you spotted the CCTV monitor and casually posed like a celebrity.",
+                story: "While I was busy sorting things out at the counter with all our bags, you spotted the CCTV monitor and casually posed like a celebrity.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Camera 01 CCTV Celebrity Pose”)",
+                        label: "She Nailed It! (“Camera 01 CCTV Celebrity Pose”)",
                         badgeText: "Ammulu = Certified Camera 01 Superstar! 😂",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu carries your bag/backpack for the rest of today!",
@@ -1325,7 +1362,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Manu carries bags, Ammulu brings smiles! 🎒",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Give Manu your best 'caught on CCTV' celebrity wave right now!",
@@ -1339,15 +1376,16 @@
                 fileTag: "FRAME_21_SCUBA.JPG",
                 chapterNum: "Act IV • Frame 21 of 26",
                 mediaKey: "ch21",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Breathing underwater for the first time, holding arms tight, and still throwing peace signs in ocean bubbles…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Zero gravity, heavy tanks on our backs, fingers locked around each other's arms, and two peace signs floating through silver bubbles…”",
+                extraHint: "Our very first underwater scuba dive!",
                 revealTitle: "Beneath the Waves: Our First Scuba Dive 🤿",
                 story: "Breathing underwater for the first time, holding onto each other's arms, and still managing to throw peace signs surrounded by ocean bubbles.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“First Scuba Dive Peace Sign”)",
+                        label: "She Nailed It! (“First Scuba Dive Peace Sign”)",
                         badgeText: "Manu & Ammulu — dive buddies for life! 🤿",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Link arms with Manu like dive buddies for the next 3 frames!",
@@ -1356,7 +1394,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "10/10 underwater peace sign execution! ✌️",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Hold your breath for 5 seconds and throw your best underwater peace sign!",
@@ -1365,22 +1403,23 @@
                 ]
             },
 
-            // --- ACT V: 2026 ADVENTURES & CHAPTER 26 ---
+            // --- ACT V: ADVENTURES & CHAPTER 26 ---
             {
                 type: "memory_game",
                 shortName: "22 • Charminar",
                 fileTag: "FRAME_22_CHARMINAR.JPG",
                 chapterNum: "Act V • Frame 22 of 26",
                 mediaKey: "ch22",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“February 27, 2026—arm-in-arm in front of Hyderabad's most famous monument, wearing the exact same blue plaid shirt from Tirumala 2024…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Four towering minarets in the morning haze, arm-in-arm, and the exact same blue checked shirt from our very first waterfall photo…”",
+                extraHint: "Full-circle photo in front of Charminar!",
                 revealTitle: "Full Circle at Charminar 🕌",
-                story: "February 27, 2026—arm-in-arm in front of Charminar, wearing the very same blue plaid shirt from our first Tirumala waterfall photo back in 2024. Different year, stronger bond.",
+                story: "Arm-in-arm in front of Charminar, wearing the very same blue plaid shirt from our first waterfall photo back in 2024. Different year, stronger bond.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Charminar Full-Circle Photo”)",
+                        label: "She Nailed It! (“Charminar Full-Circle Photo”)",
                         badgeText: "2024 to 2026 — Manu & Ammulu full circle! 🕌",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Pick any street snack/chai/coffee today—Manu's treat!",
@@ -1389,7 +1428,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Always arm-in-arm — Manu & Ammulu! 💪",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Name one city we haven't visited yet that you want us to go to in 2027!",
@@ -1403,15 +1442,16 @@
                 fileTag: "FRAME_23_BIRYANI.JPG",
                 chapterNum: "Act V • Frame 23 of 26",
                 mediaKey: "ch23",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“August 23, 2026—sitting at a black dining table in your cute yellow-and-white floral nightdress, eating hot homemade biryani & chicken fry…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Yellow-and-white floral nightdress, a glass-lid pan on a black table, raw onion slices on a small plate, and hot homemade biryani…”",
+                extraHint: "Cozy homemade biryani & chicken fry dinner together!",
                 revealTitle: "Home Biryani & Comfort Night 🍛💛",
                 story: "No fancy restaurant needed—just good homemade food, comfortable clothes, and sitting across from my favorite person.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Aug 2026 Home Biryani Table Selfie”)",
+                        label: "She Nailed It! (“Home Biryani Dinner Table Selfie”)",
                         badgeText: "Cozy dinners with Ammulu = peak happiness! 🍛",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu promises to cook or order your favorite biryani feast whenever you crave it!",
@@ -1420,7 +1460,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Biryani memory unlocked! 😋",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Promise Manu you'll eat a proper full lunch today without rushing!",
@@ -1434,15 +1474,16 @@
                 fileTag: "FRAME_24_DEVIL.MP4",
                 chapterNum: "Act V • Frame 24 of 26",
                 mediaKey: "ch24",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“August 24, 2026—a haunted mirror ghost popped up behind your shoulder, and instead of running, you threw up claws and out-scared it…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“A dark room, a glowing reflection that suddenly turned into a monster behind your shoulder, and you throwing up claws instead of screaming…”",
+                extraHint: "The haunted mirror video where you out-scared the ghost!",
                 revealTitle: "My Devil 😈",
-                story: "August 24, 2026—even when a haunted mirror ghost popped up right behind your shoulder, you didn't flinch—you threw up claws and out-smiled the ghost.",
+                story: "Even when a haunted mirror ghost popped up right behind your shoulder, you didn't flinch—you threw up claws and out-smiled the ghost.",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Haunted Mirror Devil Clip”)",
+                        label: "She Nailed It! (“Haunted Mirror Devil Clip”)",
                         badgeText: "Fearless Ammulu 1 — Haunted Ghost 0! 😈",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Manu has to protect you from every lizard/bug for the whole Hampi trip!",
@@ -1451,7 +1492,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Manu & Ammulu — non-stop laughs! 🤣",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Do your cutest 'scary devil claws' pose at Manu right now!",
@@ -1465,15 +1506,16 @@
                 fileTag: "FRAME_25_PLATTER.JPG",
                 chapterNum: "Act V • Frame 25 of 26",
                 mediaKey: "ch25",
-                blindfoldPrompt: "🙈 Eyes closed! Read this clue:",
-                clueText: "“Literally 1 minute after the haunted mirror—your smiling head popping right out of the middle of a brass platter surrounded by mangoes, apples, oranges & corn…”",
+                blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
+                clueText: "“Blue geometric wall, a black table with a brass tray, and your smiling head sitting right between a corn cob, a banana, and a mango…”",
+                extraHint: "Optical illusion museum photo—your head on a fruit platter!",
                 revealTitle: "The Sweetest Fruit on the Platter 🥭🍌😂",
                 story: "Out of all the optical illusions that day, seeing you grin like a kid surrounded by plastic fruits still cracks me up every time!",
                 choices: [
                     {
                         isCorrect: true,
                         emoji: "✅",
-                        label: "She Guessed Right! (“Head on a Fruit Platter Illusion”)",
+                        label: "She Nailed It! (“Head on a Fruit Platter Illusion”)",
                         badgeText: "25/25 memories nailed! Sweetest Ammulu! 🥭😂",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
                         taskText: "Big celebratory hug before we unlock Frame #26!",
@@ -1482,7 +1524,7 @@
                     {
                         isCorrect: false,
                         emoji: "😜",
-                        label: "She Missed It! (Wrong Guess)",
+                        label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Served fresh on a silver platter! 😂",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Tell Manu which fruit on that platter you'd pick—and give him a tight hug!",
@@ -1496,8 +1538,8 @@
                 fileTag: "FRAME_26_HAMPI.JPG",
                 chapterNum: "Finale Frame • 26 of 26",
                 mediaKey: "ch26",
-                blindfoldPrompt: "🙈 Final blindfold! Read this clue:",
-                clueText: "“Frame #26—December 11, 2026! Celebrating the most special person turning 26 right here in Hampi…”",
+                blindfoldPrompt: "🙈 Final blindfold! Read this riddle:",
+                clueText: "“No camera roll needed for this one—open your eyes and look at who is celebrating 26 wonderful years right here right now…”",
                 revealTitle: "Memory #26: Happy 26th Birthday, Ammulu! 🎂",
                 story: "Twenty-six frames for twenty-six wonderful years of you—from Candle #1 in your childhood album to Candle #26 today, and this is just the beginning of our best chapter yet.",
                 choices: [
@@ -1559,10 +1601,10 @@
 
         /**
          * =========================================================================
-         * PERSISTENT STORAGE & URL HASH SYNC
+         * PERSISTENT STORAGE, 30s TIMER & SCRATCH-OFF CANVAS STATE
          * =========================================================================
          */
-        const STORAGE_KEY = "vasavi_26_chronological_v9";
+        const STORAGE_KEY = "vasavi_26_interactive_v10";
 
         function loadSavedState() {
             let parsed = null;
@@ -1581,6 +1623,7 @@
                     screenIndex: idx,
                     maxReachedIndex: Math.max(idx, parsed.maxReachedIndex || 1),
                     choicesByScreen: parsed.choicesByScreen || {},
+                    scratchedScreens: parsed.scratchedScreens || {},
                     openedGifts: parsed.openedGifts || [],
                     activeGift: parsed.activeGift ?? null,
                     candleBlown: !!parsed.candleBlown,
@@ -1594,6 +1637,7 @@
                     screenIndex: hashIdx,
                     maxReachedIndex: hashIdx,
                     choicesByScreen: {},
+                    scratchedScreens: {},
                     openedGifts: [],
                     activeGift: null,
                     candleBlown: false,
@@ -1611,6 +1655,7 @@
             screenIndex: saved?.unlocked ? saved.screenIndex : 0,
             maxReachedIndex: saved?.maxReachedIndex || 0,
             choicesByScreen: saved?.choicesByScreen || {},
+            scratchedScreens: saved?.scratchedScreens || {},
             openedGifts: saved?.openedGifts || [],
             activeGift: saved?.activeGift ?? null,
             passcodeInput: "",
@@ -1618,8 +1663,68 @@
             teaserRejected: false,
             noClickCount: 0,
             candleBlown: saved?.candleBlown || false,
-            personalWish: saved?.personalWish || ""
+            personalWish: saved?.personalWish || "",
+            timerSeconds: 30,
+            timerRunning: false
         };
+
+        let countdownInterval = null;
+
+        function stopTimer() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            state.timerRunning = false;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            state.timerSeconds = 30;
+        }
+
+        function updateTimerDisplay() {
+            const badge = document.getElementById("timer-badge");
+            const btn = document.getElementById("timer-toggle-btn");
+            if (!badge) return;
+
+            const s = state.timerSeconds;
+            badge.textContent = s === 0 ? "⏰ TIME'S UP!" : `⏱️ 00:${String(s).padStart(2, "0")}`;
+
+            if (s <= 10) {
+                badge.className = "timer-urgent px-3 py-1 rounded-full bg-roseAccent text-white font-mono-code text-xs font-bold shadow-xs";
+            } else {
+                badge.className = "px-3 py-1 rounded-full bg-white border border-gold/60 text-ink font-mono-code text-xs font-bold shadow-xs";
+            }
+
+            if (btn) {
+                btn.textContent = state.timerRunning ? "⏸ Pause" : s === 0 ? "↺ Restart 30s" : "▶ Start 30s Timer";
+            }
+        }
+
+        function toggleRoundTimer() {
+            if (state.timerRunning) {
+                stopTimer();
+                updateTimerDisplay();
+                return;
+            }
+
+            if (state.timerSeconds <= 0) {
+                state.timerSeconds = 30;
+            }
+
+            state.timerRunning = true;
+            updateTimerDisplay();
+
+            countdownInterval = setInterval(() => {
+                state.timerSeconds -= 1;
+                if (state.timerSeconds <= 0) {
+                    state.timerSeconds = 0;
+                    stopTimer();
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
 
         function persistState() {
             try {
@@ -1630,6 +1735,7 @@
                         screenIndex: state.screenIndex,
                         maxReachedIndex: state.maxReachedIndex,
                         choicesByScreen: state.choicesByScreen,
+                        scratchedScreens: state.scratchedScreens,
                         openedGifts: state.openedGifts,
                         activeGift: state.activeGift,
                         candleBlown: state.candleBlown,
@@ -1648,12 +1754,14 @@
         }
 
         function resetAllProgress() {
+            resetTimer();
             try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
             try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
             state.unlocked = false;
             state.screenIndex = 0;
             state.maxReachedIndex = 0;
             state.choicesByScreen = {};
+            state.scratchedScreens = {};
             state.openedGifts = [];
             state.activeGift = null;
             state.passcodeInput = "";
@@ -1760,6 +1868,7 @@
         }
 
         function jumpToScreen(idx) {
+            resetTimer();
             state.screenIndex = idx;
             persistState();
             document.getElementById("chapter-map-drawer").classList.add("hidden");
@@ -1857,6 +1966,7 @@
         }
 
         function selectChoice(idx) {
+            stopTimer();
             const screen = SCREENS[state.screenIndex];
             state.choicesByScreen[state.screenIndex] = idx;
             persistState();
@@ -1865,14 +1975,116 @@
             render();
 
             setTimeout(() => {
-                const box = document.getElementById("unlocked-reflection");
+                const box = document.getElementById("scratch-area") || document.getElementById("unlocked-reflection");
                 if (box) {
                     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
                 }
             }, 65);
         }
 
+        function clearScratchFoil(screenIdx) {
+            state.scratchedScreens[screenIdx] = true;
+            persistState();
+            fireConfetti("burst");
+            const canvas = document.getElementById(`scratch-canvas-${screenIdx}`);
+            const hintBar = document.getElementById(`scratch-bar-${screenIdx}`);
+            if (canvas) {
+                canvas.style.transition = "opacity 0.45s ease";
+                canvas.style.opacity = "0";
+                setTimeout(() => canvas.remove(), 460);
+            }
+            if (hintBar) {
+                hintBar.remove();
+            }
+        }
+
+        function initScratchCanvas(screenIdx) {
+            const canvas = document.getElementById(`scratch-canvas-${screenIdx}`);
+            if (!canvas) return;
+
+            const parent = canvas.parentElement;
+            const rect = parent.getBoundingClientRect();
+            const w = Math.max(240, Math.round(rect.width));
+            const h = Math.max(260, Math.round(rect.height));
+            canvas.width = w;
+            canvas.height = h;
+
+            const ctx = canvas.getContext("2d");
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, "#E6C27A");
+            grad.addColorStop(0.5, "#F9E7B8");
+            grad.addColorStop(1, "#C8923E");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Diagonal shimmer stripes
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+            ctx.lineWidth = 10;
+            for (let i = -h; i < w + h; i += 28) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + h, h);
+                ctx.stroke();
+            }
+
+            // Center prompt text on the gold foil
+            ctx.fillStyle = "#231F20";
+            ctx.textAlign = "center";
+            ctx.font = "bold 16px 'Playfair Display', Georgia, serif";
+            ctx.fillText("✨ Rub With Your Thumb ✨", w / 2, h / 2 - 8);
+            ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillStyle = "rgba(35, 31, 32, 0.8)";
+            ctx.fillText("Scratch off the gold foil to reveal!", w / 2, h / 2 + 16);
+
+            let isDrawing = false;
+            let strokeCount = 0;
+
+            function getPos(e) {
+                const r = canvas.getBoundingClientRect();
+                const touch = e.touches ? e.touches[0] : e;
+                return {
+                    x: (touch.clientX - r.left) * (canvas.width / r.width),
+                    y: (touch.clientY - r.top) * (canvas.height / r.height)
+                };
+            }
+
+            function scratchAt(pos) {
+                ctx.globalCompositeOperation = "destination-out";
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                strokeCount += 1;
+                if (strokeCount % 18 === 0) {
+                    const pixels = ctx.getImageData(0, 0, w, h).data;
+                    let transparent = 0;
+                    const step = 16;
+                    for (let i = 3; i < pixels.length; i += 4 * step) {
+                        if (pixels[i] === 0) transparent += 1;
+                    }
+                    const totalSampled = pixels.length / (4 * step);
+                    if (transparent / totalSampled > 0.48) {
+                        clearScratchFoil(screenIdx);
+                    }
+                }
+            }
+
+            canvas.addEventListener("pointerdown", (e) => {
+                isDrawing = true;
+                scratchAt(getPos(e));
+            });
+            canvas.addEventListener("pointermove", (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                scratchAt(getPos(e));
+            });
+            window.addEventListener("pointerup", () => {
+                isDrawing = false;
+            });
+        }
+
         function goNext() {
+            resetTimer();
             state.screenIndex += 1;
             state.maxReachedIndex = Math.max(state.maxReachedIndex, state.screenIndex);
             persistState();
@@ -1882,6 +2094,7 @@
 
         function goBack() {
             if (state.screenIndex <= 1) return;
+            resetTimer();
             state.screenIndex -= 1;
             persistState();
             render();
@@ -1916,6 +2129,7 @@
         }
 
         function restartStory() {
+            resetTimer();
             state.screenIndex = 1;
             state.teaserRejected = false;
             persistState();
@@ -1923,7 +2137,7 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function buildMediaFrame(mediaKey, isRevealed = true) {
+        function buildMediaFrame(mediaKey, isRevealed = true, screenIdx = 0) {
             const item = MEDIA_CONFIG[mediaKey];
             if (!item) return "";
 
@@ -1935,11 +2149,11 @@
                             <span class="text-4xl mb-2">🙈</span>
                             <p class="font-serif text-base font-bold text-ink">Hidden Memory</p>
                             <p class="mt-1 text-xs text-muted leading-relaxed">
-                                Keep Ammulu's eyes covered while Manu reads the clue—tap her guess below to reveal!
+                                Keep Ammulu's eyes covered while the 30s timer runs—tap her verdict below to unlock the scratch card!
                             </p>
                         </div>
                         <p class="mt-2.5 text-center font-serif italic text-[13px] text-roseAccent leading-snug px-1">
-                            Tap Right or Wrong below to reveal ✨
+                            Tap Nailed It or Stumped Her below ✨
                         </p>
                     </div>
                 </div>`;
@@ -1947,10 +2161,11 @@
 
             const src = item.file;
             const fallbackUrl = `https://placehold.co/700x760/FDF2F2/6B6264?text=${encodeURIComponent(item.file)}`;
+            const alreadyScratched = !!state.scratchedScreens[screenIdx];
 
             if (item.type === "video") {
                 return `
-          <div class="my-4 flex justify-center animate-stage">
+          <div id="scratch-area" class="my-4 flex justify-center animate-stage">
             <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[330px]">
               <div class="relative overflow-hidden rounded-xl bg-ink">
                 <video
@@ -1981,20 +2196,36 @@
             }
 
             return `
-        <div class="my-4 flex justify-center animate-stage">
+        <div id="scratch-area" class="my-4 flex flex-col items-center animate-stage">
           <div class="polaroid-float bg-white p-2.5 pb-3.5 rounded-2xl shadow-polaroid border border-blushBorder w-full max-w-[330px]">
-            <div class="relative overflow-hidden rounded-xl bg-blush/50">
+            <div class="relative overflow-hidden rounded-xl bg-blush/50 min-h-[260px]">
               <img
                 src="${src}"
                 alt="${item.caption}"
+                onload="if (!${alreadyScratched}) initScratchCanvas(${screenIdx});"
                 onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                class="w-full h-auto max-h-[62vh] object-contain block mx-auto"
+                class="w-full h-auto max-h-[62vh] object-contain block mx-auto select-none"
               />
-              <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-ink shadow-xs">
+              ${
+                !alreadyScratched
+                  ? `<canvas id="scratch-canvas-${screenIdx}" class="scratch-canvas absolute inset-0 w-full h-full z-10 rounded-xl"></canvas>`
+                  : ""
+              }
+              <span class="absolute top-2 left-2 z-20 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-ink shadow-xs">
                 ${item.dateBadge}
               </span>
             </div>
-            <p class="mt-2.5 text-center font-serif italic text-[13px] text-ink/90 leading-snug px-1">
+            ${
+              !alreadyScratched
+                ? `<div id="scratch-bar-${screenIdx}" class="mt-2 flex items-center justify-between gap-2 px-1">
+                     <span class="text-[11px] font-semibold text-gold">👆 Hand phone to Ammulu to scratch!</span>
+                     <button type="button" onclick="clearScratchFoil(${screenIdx})" class="text-[11px] font-bold text-roseAccent underline cursor-pointer">
+                       Clear Foil ✨
+                     </button>
+                   </div>`
+                : ""
+            }
+            <p class="mt-2 text-center font-serif italic text-[13px] text-ink/90 leading-snug px-1">
               ${item.caption}
             </p>
           </div>
@@ -2328,7 +2559,7 @@
         `
                 : `
           <p class="mt-4 text-center text-[11px] font-medium text-muted">
-            ${isMemoryGame ? "Ask Ammulu to guess out loud, then tap Right or Wrong above ✨" : "Tap a choice above to unlock the next step ✨"}
+            ${isMemoryGame ? "Ask Yes/No questions before 00:00, then tap Nailed It or Stumped Her ✨" : "Tap a choice above to unlock the next step ✨"}
           </p>
         `;
 
@@ -2350,21 +2581,43 @@
 
                   ${
                     isMemoryGame && !isRevealed
-                      ? `<div class="rounded-2xl bg-blush/75 border border-blushBorder p-3.5 mb-2">
-                           <p class="text-[11px] font-bold uppercase tracking-wider text-roseAccent">${screen.blindfoldPrompt}</p>
-                           <p class="mt-1 font-serif italic text-[15px] text-ink leading-relaxed">${screen.clueText}</p>
+                      ? `<div class="rounded-2xl bg-blush/75 border border-blushBorder p-3.5 mb-2 space-y-2.5">
+                           <div class="flex items-center justify-between gap-2">
+                             <span id="timer-badge" class="px-3 py-1 rounded-full bg-white border border-gold/60 text-ink font-mono-code text-xs font-bold shadow-xs">
+                               ⏱️ 00:${String(state.timerSeconds).padStart(2, "0")}
+                             </span>
+                             <button type="button" id="timer-toggle-btn" onclick="toggleRoundTimer()" class="px-3 py-1 rounded-full bg-ink text-white text-[11px] font-bold cursor-pointer">
+                               ${state.timerRunning ? "⏸ Pause" : "▶ Start 30s Timer"}
+                             </button>
+                           </div>
+                           <div>
+                             <p class="text-[11px] font-bold uppercase tracking-wider text-roseAccent">${screen.blindfoldPrompt}</p>
+                             <p class="mt-1 font-serif italic text-[15px] text-ink leading-relaxed">${screen.clueText}</p>
+                           </div>
+                           ${
+                             screen.extraHint
+                               ? `<details class="pt-1 text-xs text-muted">
+                                    <summary class="cursor-pointer font-semibold text-gold select-none">💡 Stuck? Tap for Extra Hint</summary>
+                                    <p class="mt-1 text-ink/85 font-medium">${screen.extraHint}</p>
+                                  </details>`
+                               : ""
+                           }
                          </div>`
                       : `<h2 class="font-serif fluid-h2 font-bold text-ink">${isMemoryGame ? screen.revealTitle : screen.title}</h2>
                          <p class="mt-2 text-[13.5px] sm:text-sm text-muted leading-relaxed">${screen.story || screen.subtitle}</p>`
                   }
 
-                  ${screen.mediaKey ? buildMediaFrame(screen.mediaKey, isRevealed) : ""}
+                  ${screen.mediaKey ? buildMediaFrame(screen.mediaKey, isRevealed, state.screenIndex) : ""}
 
                   <div class="mt-2.5 space-y-2.5">${optionsHtml}</div>
                   ${reflectionHtml}
                 `,
                 screen.isLesson ? "border-gold" : "border-ink"
             );
+
+            if (isMemoryGame && isRevealed && !state.scratchedScreens[state.screenIndex]) {
+                requestAnimationFrame(() => initScratchCanvas(state.screenIndex));
+            }
         }
 
         if (document.readyState === "loading") {
