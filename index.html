@@ -469,7 +469,7 @@
 
         /**
          * =========================================================================
-         * BLOOMING HEART-BALLOON TREE SVG
+         * BLOOMING HEART-BALLOON TREE SVG (FIXED NESTED COORDINATES)
          * =========================================================================
          */
         function getBloomingHeartTreeSvg() {
@@ -493,8 +493,10 @@
             ];
 
             const heartsMarkup = hearts.map(h => `
-                <g class="heart-bloom" style="--d:${h.d};" transform="translate(${h.cx}, ${h.cy})">
-                    <path d="M0 6 C-8 -2, -14 6, 0 15 C14 6, 8 -2, 0 6 Z" fill="${h.c}" stroke="#231F20" stroke-width="1.1"/>
+                <g transform="translate(${h.cx}, ${h.cy})">
+                    <g class="heart-bloom" style="--d:${h.d};">
+                        <path d="M0 6 C-8 -2, -14 6, 0 15 C14 6, 8 -2, 0 6 Z" fill="${h.c}" stroke="#231F20" stroke-width="1.1"/>
+                    </g>
                 </g>
             `).join("");
 
@@ -822,7 +824,7 @@
                 chapterNum: "Act II • Frame 04 of 25",
                 mediaKey: "ch04",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
-                clueText: "“One hand hovering protectively above hair, pearl bangles on wrist, laughing uncontrollably because of a tiny yellowish or whitish  guest...”",
+                clueText: "“One hand hovering protectively above hair, pearl bangles on wrist, laughing uncontrollably because of a tiny yellowish or whitish guest...”",
                 extraHint: "A baby chick was sitting right on top of your head!",
                 revealTitle: "Kodipilla Queen 🐥😂",
                 story: "Naku Chicken muttukune alavate ledhu... Kani Kodi Pillaltho aadukune alavatu undhi... hihihahaha",
@@ -855,7 +857,7 @@
                 mediaKey: "ch05",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
                 clueText: "“Flowing white fabric with painted flowers, carved wooden railings behind you, and one forearm raised to hide a shy smile mid-spin…”",
-                extraHint: "Twirling near the staircasein Tirupati!",
+                extraHint: "Twirling near the staircase in Tirupati!",
                 revealTitle: "Showstopper Twirl ✨",
                 story: "Candid twirl and that shy smile — Heroine range entry",
                 choices: [
@@ -1091,7 +1093,7 @@
                         label: "She Nailed It! (“Our Lakeside Anchor Frame”)",
                         badgeText: "Our #1 anchor frame! 💙",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
-                        taskText: "Lean your head on Manu's shoulder and hold his arm for 30 peaceful seconds right now! and get a pic together",
+                        taskText: "Lean your head on Manu's shoulder and hold his arm for 30 peaceful seconds right now and get a pic together!",
                         reactionText: "Aa roju mee pakkana Kurchokapoyi unte.. Kottina kottunde varu nannu. I would have missed this beautiful moment ra Jaamkay"
                     },
                     {
@@ -1114,7 +1116,7 @@
                 chapterNum: "Act IV • Frame 13 of 25",
                 mediaKey: "ch13",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
-                clueText: "“Our first kiss on a high rise, A tiny pearl pendant on a gold chain, black t-shirt, one stray strand of hair blowing right across your smile under a cloudless morning sky…”",
+                clueText: "“Our first kiss on a high rise, a tiny pearl pendant on a gold chain, black t-shirt, one stray strand of hair blowing right across your smile under a cloudless morning sky…”",
                 extraHint: "Early morning sunny selfie together in early 2025!",
                 revealTitle: "Golden Morning Breeze ☀️",
                 story: "Early morning sunlight, zero crowds, and that radiant smile that makes every early wake-up worth it.",
@@ -1146,7 +1148,7 @@
                 chapterNum: "Act IV • Frame 14 of 25",
                 mediaKey: "ch14",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
-                clueText: "“Zero college crowd, endless plates of biryani, and walking so many kilometers across town that we completely lost track of the clock… Guess the best photo i have captured for you on that day”",
+                clueText: "“Zero college crowd, endless plates of biryani, and walking so many kilometers across town that we completely lost track of the clock… Guess the best photo I captured for you on that day!”",
                 extraHint: "Our official first date — #WarangalWalkathon!",
                 revealTitle: "Our First Official Date - Biryanis & More ✨",
                 story: "Eh Gola Ledhu, Full ga thinnam... Ela Nadichamo Thelidhu, Time Thelikunda Warangal antha Nadichamu, #WarangalWalkathon - Our Very first Date.",
@@ -1243,10 +1245,10 @@
                 chapterNum: "Act IV • Frame 17 of 25",
                 mediaKey: "ch17",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
-                clueText: "“Green grass underneath, watching a tiny white square slowly turn from blank grey into our faces...”",
+                clueText: "“Green grass underneath, watching a tiny white square slowly turn from blank grey into our faces right between our fingers…”",
                 extraHint: "Developing our very first Polaroid print in the park!",
                 revealTitle: "Our Very First Polaroid 📸",
-                story: "Watching our very first instant frame develop right in our hands.",
+                story: "Out in the park watching our very first instant frame develop right in our hands—tiny, tangible proof of how happy we are together.",
                 choices: [
                     {
                         isCorrect: true,
@@ -1275,10 +1277,10 @@
                 chapterNum: "Act IV • Frame 18 of 25",
                 mediaKey: "ch18",
                 blindfoldPrompt: "🙈 Eyes closed! Start 30s timer & read:",
-                clueText: "“Past midnight right after your birthday, a black t-shirt covered in cartoon dogs and cats, and my Pixel held up to a small compartment 1AC mirror…”",
+                clueText: "“Past midnight right after your birthday, a black t-shirt covered in cartoon dogs and cats, and my Pixel held up to a small compartment mirror…”",
                 extraHint: "12:52 AM train mirror selfie wearing your ‘Best Friends’ tee!",
                 revealTitle: "Midnight Train Mirror Selfie 🚆🐾",
-                story: "Ending your 25th birthday celebrations on a night train.",
+                story: "Ending your 25th birthday celebrations on a night train—tired eyes, giant smiles, and my arm wrapped right around you.",
                 choices: [
                     {
                         isCorrect: true,
@@ -1384,8 +1386,8 @@
                         label: "She Nailed It! (“Charminar Full-Circle Photo”)",
                         badgeText: "2024 to 2026 — Manu & Ammulu full circle! 🕌",
                         taskTitle: "🏆 Winner's Reward Unlocked!",
-                        taskText: "Pick any one favourite food — Its Manu's treat!",
-                        reactionText: "From collegemates to life partners."
+                        taskText: "Pick any street snack/chai/coffee today—Manu's treat!",
+                        reactionText: "From college classmates to real partners. Every trip only made what we have more real."
                     },
                     {
                         isCorrect: false,
@@ -1425,7 +1427,7 @@
                         label: "Stumped Her! (Wrong / Time Up)",
                         badgeText: "Biryani memory unlocked! 😋",
                         taskTitle: "🎯 Couple Task Between Us:",
-                        taskText: "Promise Manu you'll eat a proper full healthy meals in 2027 without rushing!",
+                        taskText: "Promise Manu you'll eat a proper full lunch today without rushing!",
                         reactionText: "Proper meals on time—official rule of Chapter 26!"
                     }
                 ]
@@ -1458,7 +1460,7 @@
                         badgeText: "Manu & Ammulu — non-stop laughs! 🤣",
                         taskTitle: "🎯 Couple Task Between Us:",
                         taskText: "Do your cutest 'scary devil claws' pose at Manu right now!",
-                        reactionText: "Making you laugh is still my favorite thing."
+                        reactionText: "Making you laugh like that is still my favorite thing in the world."
                     }
                 ]
             },
@@ -1566,7 +1568,7 @@
          * PERSISTENT STORAGE, 30s TIMER & SCRATCH-OFF CANVAS STATE
          * =========================================================================
          */
-        const STORAGE_KEY = "vasavi_25_interactive_v12";
+        const STORAGE_KEY = "vasavi_25_interactive_v13";
 
         function loadSavedState() {
             let parsed = null;
@@ -2264,7 +2266,7 @@
                     {
                         label: "Box 01",
                         emoji: "🎁",
-                        title: "Squishy Hug For Ya! 🤍",
+                        title: "Virtual Squishy Hug For Ya! 🤍",
                         renderBody: () => `
                             <div class="text-center space-y-2.5">
                                 ${getBubuDuduScene("hug", "Manu & Ammulu virtual hug delivered!")}
